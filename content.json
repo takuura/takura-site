@@ -1,7 +1,7 @@
 {
   "updated_at": "2026-11-20",
   "weekly_playlist_url": "https://soundcloud.com/takuura/sets/the-radar-takura",
-  "weekly_playlist_label": "THE RADAR · Weekly Radio",
+  "weekly_playlist_label": "THE RADAR · Weekly Mix Series",
   "edits_playlist_url": "https://soundcloud.com/takuura/sets/edits-reworks-takuera",
   "edits_label": "Edits & Reworks",
   "music": [
@@ -102,7 +102,7 @@
       "past": true
     },
     {
-      "date_line1": "20 Mar",
+      "date_line1": "21 Mar",
       "date_line2": "2026",
       "venue": "67 Pall Mall Singapore",
       "event": "Members’ Club · Evening Set",
@@ -114,7 +114,7 @@
       "date_line1": "24 Jan",
       "date_line2": "2026",
       "venue": "67 Pall Mall Singapore",
-      "event": "Fi Woodfire Bar Takeover · DJ Set",
+      "event": "Members’ Club · Evening Set",
       "time": "Past Event",
       "past": true
     }
