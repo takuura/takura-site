@@ -32,3 +32,16 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
 - Never commit secrets or .env files; this repo is public.
 - Keep changes small and human-reviewable; this site is a brand asset
   for the 2028 residency goal.
+
+## Facts and sources (added 10 Dec 2026)
+- Every factual claim (gig, venue, date, billing, length, gear, credit)
+  needs a primary source before it is published or repeated: Tak's own
+  words, his own uploads (SoundCloud, Spotify for Artists) or a provider
+  record. Earlier AI-written copy in this repo is never evidence.
+- Never copy a venue's newsletter billing onto Tak's gig. Tak never
+  performed for "Fi Woodfire"; never list it. His 24 Jan 2026 set is
+  "Members' Club Evening Set" at 67 Pall Mall Singapore.
+- No superlatives or private-event claims without a source.
+- /listen (listen.html) sends normal browsers to the Spotify artist
+  profile and, inside in-app browsers, offers an Open in Spotify button.
+  It is noindex; keep the artist ID 1iq9yDMpLxNUPaKEHcXd7o in sync.

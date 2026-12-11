@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Listen | TAKüRA</title>
+<meta name="description" content="Listen to TAKüRA on Spotify. Soulful Afro House.">
+<meta name="robots" content="noindex, follow">
+<meta property="og:title" content="TAKüRA on Spotify">
+<meta property="og:description" content="Soulful Afro House. Listen and follow on Spotify.">
+<meta property="og:image" content="https://takura.live/og-image.jpg">
+<meta property="og:url" content="https://takura.live/listen">
+<meta name="theme-color" content="#0a0a0a">
+<script>
+/* Instagram, Facebook and TikTok open links in their own in-app browser,
+   where Spotify's web player asks people to log in. This page sends normal
+   browsers straight to Spotify, and inside an in-app browser shows a button
+   that opens the Spotify app instead. */
+(function () {
+  var ID = '1iq9yDMpLxNUPaKEHcXd7o';
+  var WEB = 'https://open.spotify.com/artist/' + ID;
+  var ua = navigator.userAgent || '';
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|TikTok|musical_ly|BytedanceWebview|Snapchat/i.test(ua);
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua);
+  if (!inApp) { window.location.replace(WEB); return; }
+  var app = android
+    ? 'intent://open.spotify.com/artist/' + ID + '#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url=' + encodeURIComponent(WEB) + ';end'
+    : (ios ? 'spotify:artist:' + ID : WEB);
+  window.__listen = { app: app, web: WEB, android: android, ios: ios };
+  document.documentElement.className = 'in-app';
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #0a0a0a; --fg: #f5f1e8; --muted: rgba(245, 241, 232, 0.6); --gold: #C9A84C; --gold2: #E8C84E; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body {
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px max(20px, env(safe-area-inset-right, 0px)) 32px max(20px, env(safe-area-inset-left, 0px));
+  text-align: center;
+}
+.wrap { width: 100%; max-width: 360px; visibility: hidden; }
+.in-app .wrap { visibility: visible; }
+.logo { font-size: 44px; font-weight: 600; letter-spacing: 0.04em; margin: 0 0 6px; }
+.logo span { color: var(--gold); }
+.tag { font-size: 13px; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 0 0 40px; }
+.btn {
+  display: block; width: 100%; padding: 18px 20px; border-radius: 999px;
+  font-size: 17px; font-weight: 600; text-decoration: none; margin: 0 0 14px;
+}
+.btn-app { background: var(--gold); color: #0a0a0a; }
+.btn-app:active { background: var(--gold2); }
+.btn-web { border: 1px solid rgba(245, 241, 232, 0.35); color: var(--fg); font-weight: 400; font-size: 15px; padding: 15px 20px; }
+.note { font-size: 12px; font-weight: 300; color: var(--muted); margin: 18px 0 0; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap">
+  <p class="logo">TAK<span>ü</span>RA</p>
+  <p class="tag">Soulful Afro House</p>
+  <a class="btn btn-app" id="open-app" href="https://open.spotify.com/artist/1iq9yDMpLxNUPaKEHcXd7o">Open in Spotify</a>
+  <a class="btn btn-web" id="open-web" href="https://open.spotify.com/artist/1iq9yDMpLxNUPaKEHcXd7o">Continue in browser</a>
+  <p class="note">Opens the Spotify app, where you can follow, play and save.</p>
+</main>
+<noscript><p class="note"><a href="https://open.spotify.com/artist/1iq9yDMpLxNUPaKEHcXd7o" style="color:#C9A84C">Listen on Spotify</a></p></noscript>
+<script>
+(function () {
+  var l = window.__listen; if (!l) return;
+  document.getElementById('open-app').setAttribute('href', l.app);
+  document.getElementById('open-web').setAttribute('href', l.web);
+})();
+</script>
+</body>
+</html>

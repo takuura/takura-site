@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-11-20",
+  "updated_at": "2026-12-11",
   "weekly_playlist_url": "https://soundcloud.com/takuura/sets/the-radar-takura",
-  "weekly_playlist_label": "THE RADAR · Weekly Radio",
+  "weekly_playlist_label": "THE RADAR · Weekly Mix Series",
   "edits_playlist_url": "https://soundcloud.com/takuura/sets/edits-reworks-takuera",
   "edits_label": "Edits & Reworks",
   "music": [
@@ -23,7 +23,19 @@
   ],
   "releases": [
     {
-      "eyebrow": "New Remix · Out Now",
+      "eyebrow": "Fifth Single · Out Now",
+      "title": "Zambezi (Yerera)",
+      "label_line": "Inner Moto · 2026",
+      "description": "Yerera is Shona for “flow.” Afro House at 122 BPM with Shona and English vocals for the river that flows through and along six southern African countries, closing on the crowd shout “Zambezi, simba redu!” (Zambezi, our strength). The fifth TAKüRA single, released 11 December 2026.",
+      "links": [
+        {
+          "text": "Spotify",
+          "url": "https://open.spotify.com/track/1BYOmhgw2mbn9C8xPrTnA7"
+        }
+      ]
+    },
+    {
+      "eyebrow": "Remix · Out Now",
       "title": "Reel Men in Cape Town (Remix)",
       "label_line": "TAKüRA & ZÜVA · Inner Moto · 2026",
       "description": "The TAKüRA Remix of the ZÜVA original. It began with one line a friend sang on a fishing trip in South Africa. Now it is Afro House at 122 BPM: a female lead sings the “We’re the reel men in Cape Town” hook over a “Cape Town” call and response. Released 20 November 2026.",
@@ -49,8 +61,8 @@
       "description": "Dzoka means “come back” in Shona. Peak-time Afro House at 123 BPM: a soulful female vocal calls “Dzoka, dzoka kwandiri” (come back to me) over a hypnotic four-bar motif, rolling congas and deep sub, with crowd chants built for sunrise sets. The fourth TAKüRA single, released 23 October 2026.",
       "links": [
         {
-          "text": "Listen to Dzoka",
-          "url": "https://ditto.fm/dzoka-takura"
+          "text": "Spotify",
+          "url": "https://open.spotify.com/track/2DWYIjha6QFv8G8V2gzem5"
         }
       ]
     },
@@ -61,8 +73,8 @@
       "description": "Moto means fire in Shona, and it is the name behind the label itself, making this one the heart of the project. The third TAKüRA single: Afro House with Shona vocals, released 3 July 2026.",
       "links": [
         {
-          "text": "Listen on all platforms",
-          "url": "https://ditto.fm/moto-fire"
+          "text": "Spotify",
+          "url": "https://open.spotify.com/track/5U3b220Rdwfr2ejHF0lvTc"
         }
       ]
     },
@@ -73,8 +85,8 @@
       "description": "Shona for “take me.” Deep, melodic Afro House about loneliness and longing in a city you don’t belong to. Mbira textures, sub bass, and vocal lines that switch between Shona and English.",
       "links": [
         {
-          "text": "Listen on all platforms",
-          "url": "https://ditto.fm/nditore"
+          "text": "Spotify",
+          "url": "https://open.spotify.com/track/6sU6jVGFNCBg4e73Xx2wMp"
         }
       ]
     },
@@ -85,8 +97,8 @@
       "description": "A deep Afro House groove built from the sonic memory of Zimbabwe. Mbira-inflected melodies, driving soulful percussion, and a dancefloor made for open skies.",
       "links": [
         {
-          "text": "Listen on all platforms",
-          "url": "https://ditto.fm/kumba-takura"
+          "text": "Spotify",
+          "url": "https://open.spotify.com/track/05Lci5O7KWPUELWbEXJBaP"
         }
       ]
     }
@@ -102,7 +114,7 @@
       "past": true
     },
     {
-      "date_line1": "20 Mar",
+      "date_line1": "21 Mar",
       "date_line2": "2026",
       "venue": "67 Pall Mall Singapore",
       "event": "Members’ Club · Evening Set",
@@ -114,7 +126,7 @@
       "date_line1": "24 Jan",
       "date_line2": "2026",
       "venue": "67 Pall Mall Singapore",
-      "event": "Fi Woodfire Bar Takeover · DJ Set",
+      "event": "Members’ Club · Evening Set",
       "time": "Past Event",
       "past": true
     }
