@@ -4,18 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Listen | TAKüRA</title>
-<meta name="description" content="Listen to TAKüRA on Spotify. Soulful Afro House.">
+<meta name="description" content="Official links for TAKüRA. Listen on Spotify, YouTube, SoundCloud and Boomplay. Soulful Afro House.">
 <meta name="robots" content="noindex, follow">
-<meta property="og:title" content="TAKüRA on Spotify">
-<meta property="og:description" content="Soulful Afro House. Listen and follow on Spotify.">
+<meta property="og:title" content="TAKüRA | Listen">
+<meta property="og:description" content="Soulful Afro House. Spotify, YouTube, SoundCloud and Boomplay.">
 <meta property="og:image" content="https://takura.live/og-image.jpg">
 <meta property="og:url" content="https://takura.live/listen">
 <meta name="theme-color" content="#0a0a0a">
 <script>
 /* Instagram, Facebook and TikTok open links in their own in-app browser,
-   where Spotify's web player asks people to log in. This page sends normal
-   browsers straight to Spotify, and inside an in-app browser shows a button
-   that opens the Spotify app instead. */
+   where Spotify's web player asks people to log in. Every browser sees this
+   links page. Inside an in-app browser the Spotify button opens the Spotify
+   app (Android intent, iOS spotify: link) and a small link keeps the web
+   player as a fallback. Do not change this logic without a phone test. */
 (function () {
   var ID = '1iq9yDMpLxNUPaKEHcXd7o';
   var WEB = 'https://open.spotify.com/artist/' + ID;
@@ -23,19 +24,18 @@
   var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|TikTok|musical_ly|BytedanceWebview|Snapchat/i.test(ua);
   var android = /Android/i.test(ua);
   var ios = /iPhone|iPad|iPod/i.test(ua);
-  if (!inApp) { window.location.replace(WEB); return; }
   var app = android
     ? 'intent://open.spotify.com/artist/' + ID + '#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url=' + encodeURIComponent(WEB) + ';end'
     : (ios ? 'spotify:artist:' + ID : WEB);
-  window.__listen = { app: app, web: WEB, android: android, ios: ios };
-  document.documentElement.className = 'in-app';
+  window.__listen = { inApp: inApp, app: app, web: WEB, android: android, ios: ios };
+  if (inApp) document.documentElement.className = 'in-app';
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root { --bg: #0a0a0a; --fg: #f5f1e8; --muted: rgba(245, 241, 232, 0.6); --gold: #C9A84C; --gold2: #E8C84E; }
+:root { --bg: #0a0a0a; --fg: #f5f1e8; --muted: rgba(245, 241, 232, 0.6); --line: rgba(245, 241, 232, 0.35); --gold: #C9A84C; --gold2: #E8C84E; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--fg); }
 body {
@@ -45,35 +45,74 @@ body {
   padding: 32px max(20px, env(safe-area-inset-right, 0px)) 32px max(20px, env(safe-area-inset-left, 0px));
   text-align: center;
 }
-.wrap { width: 100%; max-width: 360px; visibility: hidden; }
-.in-app .wrap { visibility: visible; }
-.logo { font-size: 44px; font-weight: 600; letter-spacing: 0.04em; margin: 0 0 6px; }
+.wrap { width: 100%; max-width: 360px; }
+.avatar { display: block; width: 96px; height: 96px; margin: 0 auto 14px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; background: #1a1a1a; }
+.logo { font-size: 40px; font-weight: 600; letter-spacing: 0.04em; margin: 0 0 4px; line-height: 1.15; }
 .logo span { color: var(--gold); }
-.tag { font-size: 13px; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 0 0 40px; }
+.tag { font-size: 13px; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+.official { font-size: 11px; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin: 0 0 28px; }
 .btn {
-  display: block; width: 100%; padding: 18px 20px; border-radius: 999px;
-  font-size: 17px; font-weight: 600; text-decoration: none; margin: 0 0 14px;
+  display: block; width: 100%; padding: 16px 20px; border-radius: 999px;
+  font-size: 16px; font-weight: 600; text-decoration: none; margin: 0 0 12px;
+  border: 1px solid var(--line); color: var(--fg);
 }
-.btn-app { background: var(--gold); color: #0a0a0a; }
-.btn-app:active { background: var(--gold2); }
-.btn-web { border: 1px solid rgba(245, 241, 232, 0.35); color: var(--fg); font-weight: 400; font-size: 15px; padding: 15px 20px; }
-.note { font-size: 12px; font-weight: 300; color: var(--muted); margin: 18px 0 0; line-height: 1.6; }
+.btn:active { background: rgba(245, 241, 232, 0.08); }
+.btn-spotify { background: var(--gold); border-color: var(--gold); color: #0a0a0a; font-size: 17px; padding: 18px 20px; }
+.btn-spotify:active { background: var(--gold2); }
+.btn-quiet { font-weight: 400; color: var(--muted); }
+.fallback { display: none; margin: -2px 0 14px; font-size: 13px; font-weight: 300; color: var(--muted); }
+.in-app .fallback { display: block; }
+.fallback a { color: var(--muted); text-decoration: underline; }
+.latest { display: block; width: 100%; padding: 12px 18px; margin: 0 0 18px; border-radius: 16px; border: 1px solid rgba(201, 168, 76, 0.45); text-decoration: none; color: var(--fg); text-align: center; }
+.latest[hidden] { display: none; }
+.latest:active { background: rgba(201, 168, 76, 0.1); }
+.latest-label { display: block; font-size: 11px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin: 0 0 2px; }
+.latest-title { display: block; font-size: 16px; font-weight: 600; }
+a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
 </style>
 </head>
 <body>
-<main class="wrap" id="wrap">
-  <p class="logo">TAK<span>ü</span>RA</p>
+<main class="wrap">
+  <img class="avatar" src="data:image/jpeg;base64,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" width="96" height="96" alt="TAKüRA">
+  <h1 class="logo">TAK<span>ü</span>RA</h1>
   <p class="tag">Soulful Afro House</p>
-  <a class="btn btn-app" id="open-app" href="https://open.spotify.com/artist/1iq9yDMpLxNUPaKEHcXd7o">Open in Spotify</a>
-  <a class="btn btn-web" id="open-web" href="https://open.spotify.com/artist/1iq9yDMpLxNUPaKEHcXd7o">Continue in browser</a>
-  <p class="note">Opens the Spotify app, where you can follow, play and save.</p>
+  <p class="official">Official links</p>
+  <a class="btn btn-spotify" id="spotify" data-ev="spotify" href="https://open.spotify.com/artist/1iq9yDMpLxNUPaKEHcXd7o">Listen on Spotify</a>
+  <p class="fallback">No Spotify app? <a id="web-fallback" href="https://open.spotify.com/artist/1iq9yDMpLxNUPaKEHcXd7o">Continue in browser</a></p>
+  <a class="latest" id="latest" data-ev="latest" href="#" hidden><span class="latest-label" id="latest-label"></span><span class="latest-title" id="latest-title"></span></a>
+  <a class="btn" data-ev="youtube" href="https://www.youtube.com/@takuradj">Watch on YouTube</a>
+  <a class="btn" data-ev="soundcloud" href="https://soundcloud.com/takuura">DJ mixes on SoundCloud</a>
+  <a class="btn" data-ev="boomplay" href="https://www.boomplay.com/artists/EQLgUXlcOEA8tj08YErFC1cM">Listen on Boomplay</a>
+  <a class="btn btn-quiet" data-ev="bookings" href="/bookings">International bookings</a>
 </main>
-<noscript><p class="note"><a href="https://open.spotify.com/artist/1iq9yDMpLxNUPaKEHcXd7o" style="color:#C9A84C">Listen on Spotify</a></p></noscript>
 <script>
 (function () {
   var l = window.__listen; if (!l) return;
-  document.getElementById('open-app').setAttribute('href', l.app);
-  document.getElementById('open-web').setAttribute('href', l.web);
+  if (l.inApp) {
+    document.getElementById('spotify').setAttribute('href', l.app);
+    document.getElementById('web-fallback').setAttribute('href', l.web);
+  }
+  /* "Out now" line: the newest release in content.json (releases[0]).
+     Any failure leaves the line hidden. */
+  try {
+    fetch('/content.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var r = d && d.releases && d.releases[0];
+      var u = r && r.links && r.links[0] && r.links[0].url;
+      var m = /^https:\/\/open\.spotify\.com\/(track|album)\/([A-Za-z0-9]+)/.exec(u || '');
+      if (!r || !r.title || !m) return;
+      var kind = m[1], id = m[2], web = 'https://open.spotify.com/' + kind + '/' + id, href = web;
+      if (l.inApp) {
+        href = l.android
+          ? 'intent://open.spotify.com/' + kind + '/' + id + '#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url=' + encodeURIComponent(web) + ';end'
+          : (l.ios ? 'spotify:' + kind + ':' + id : web);
+      }
+      var a = document.getElementById('latest');
+      document.getElementById('latest-label').textContent = r.eyebrow || 'Latest release';
+      document.getElementById('latest-title').textContent = r.title;
+      a.setAttribute('href', href);
+      a.hidden = false;
+    }).catch(function () {});
+  } catch (e) {}
 })();
 </script>
 </body>

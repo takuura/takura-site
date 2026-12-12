@@ -42,6 +42,13 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
   performed for "Fi Woodfire"; never list it. His 24 Jan 2026 set is
   "Members' Club Evening Set" at 67 Pall Mall Singapore.
 - No superlatives or private-event claims without a source.
-- /listen (listen.html) sends normal browsers to the Spotify artist
-  profile and, inside in-app browsers, offers an Open in Spotify button.
-  It is noindex; keep the artist ID 1iq9yDMpLxNUPaKEHcXd7o in sync.
+- /listen (listen.html) is the links page for the Instagram bio: avatar
+  and wordmark, Listen on Spotify first, an Out now card read from
+  content.json releases[0], then YouTube, SoundCloud, Boomplay and
+  International bookings. Every browser sees it. In in-app browsers
+  (Instagram, Facebook, TikTok) the Spotify button opens the Spotify app
+  (Android intent, iOS spotify: link); do not change that logic without
+  a phone test. It is noindex, sets no cookies and runs no analytics.
+  The links carry data-ev names for future click counting, which needs
+  an account owned by Tak first. Keep the artist ID 1iq9yDMpLxNUPaKEHcXd7o
+  in sync.
