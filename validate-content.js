@@ -59,6 +59,9 @@ c.music.forEach((m, i) => {
 
 c.releases.forEach((rel, i) => {
   if (!rel.title) fail('releases[' + i + '] missing title');
+  if (rel.cover !== undefined && !/^\/img\/[A-Za-z0-9._-]+$/.test(rel.cover)) {
+    fail('releases[' + i + '] cover is optional but must be a local path like /img/name.jpg');
+  }
   if (rel.links !== undefined) {
     if (!Array.isArray(rel.links)) fail('releases[' + i + '] links must be an array when present');
     rel.links.forEach((l, j) => {
