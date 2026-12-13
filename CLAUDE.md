@@ -52,3 +52,18 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
   The links carry data-ev names for future click counting, which needs
   an account owned by Tak first. Keep the artist ID 1iq9yDMpLxNUPaKEHcXd7o
   in sync.
+- Release link pages (first one: /no-gravity, no-gravity.html) are the
+  one link for a release, in place of a distributor smart link. Shared
+  template: release.js builds the page and release.css styles it. Each
+  page file holds only its facts (the release-data JSON block), date-free
+  meta tags for link previews and a small static fallback. Three states,
+  in the visitor's time zone: before release_date (follow on Spotify, a
+  calendar reminder from the .ics file and a Google Calendar link, and
+  the newest released song from content.json); from release_date with no
+  spotify_url (no "Out now" claim, button opens the artist profile); from
+  release_date with spotify_url ("Out now", Listen on Spotify). Put the
+  track link in spotify_url only after the track plays on Spotify. To add
+  a release: copy the newest page, change the facts, meta tags and
+  fallback, add the cover to /img (1000 px JPEG), the .ics file and one
+  200 line in _redirects. Same in-app Spotify logic as /listen: do not
+  change it without a phone test. noindex, no cookies, no analytics.
