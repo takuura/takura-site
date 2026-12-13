@@ -4,7 +4,8 @@
 
    Three states, chosen in the visitor's own time zone:
    1. Before release_date: follow on Spotify, a calendar reminder, and the
-      newest song that is already out (content.json releases[0]).
+      newest song that is already out (content.json releases[0], with its
+      small cover when that entry has a "cover" path).
    2. From release_date while spotify_url is still empty: no "Out now" claim;
       the button opens the artist profile.
    3. From release_date with spotify_url set: "Out now" and Listen on Spotify.
@@ -120,15 +121,20 @@
           var t = parse(r && r.links && r.links[0] && r.links[0].url);
           if (!r || !r.title || !t || r.title === d.title) return;
           var a = el('a', 'latest', '', { href: open(t.kind, t.id), 'data-ev': 'latest' });
-          a.appendChild(el('span', 'latest-label', 'Out now'));
-          a.appendChild(el('span', 'latest-title', r.title));
+          var txt = el('span', 'latest-text');
+          txt.appendChild(el('span', 'latest-label', 'Out now'));
+          txt.appendChild(el('span', 'latest-title', r.title));
+          if (isLocal(r.cover)) {
+            a.className = 'latest has-cover';
+            a.appendChild(el('img', 'latest-cover', '', { src: r.cover, width: '48', height: '48', alt: '' }));
+          }
+          a.appendChild(txt);
           slot.appendChild(a);
         }).catch(function () {});
       } catch (e) {}
     }
   }
   add(el('a', 'more', 'More from ' + ARTIST_NAME, { href: '/listen', 'data-ev': 'more' }));
-  if (d.note) add(el('p', 'note', d.note));
 
   while (root.firstChild) root.removeChild(root.firstChild);
   root.appendChild(frag);

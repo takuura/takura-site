@@ -39,8 +39,10 @@ body {
 .remind-links a { color: var(--fg); text-decoration: underline; margin: 0 8px; white-space: nowrap; }
 .latest { display: block; width: 100%; padding: 11px 18px; margin: 0 0 12px; border-radius: 16px; border: 1px solid rgba(201, 168, 76, 0.45); text-decoration: none; color: var(--fg); text-align: center; }
 .latest:active { background: rgba(201, 168, 76, 0.1); }
+.latest-text { display: block; min-width: 0; }
+.latest.has-cover { display: flex; align-items: center; gap: 14px; text-align: left; padding: 10px 14px; }
+.latest-cover { flex: none; width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: #1a1a1a; }
 .latest-label { display: block; font-size: 11px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin: 0 0 2px; }
 .latest-title { display: block; font-size: 16px; font-weight: 600; }
 .more { display: inline-block; font-size: 13px; font-weight: 300; color: var(--muted); text-decoration: underline; margin: 6px 0 0; }
-.note { font-size: 11px; font-weight: 300; color: var(--muted); margin: 18px 0 0; line-height: 1.5; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }

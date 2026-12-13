@@ -59,7 +59,9 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
   meta tags for link previews and a small static fallback. Three states,
   in the visitor's time zone: before release_date (follow on Spotify, a
   calendar reminder from the .ics file and a Google Calendar link, and
-  the newest released song from content.json); from release_date with no
+  the newest released song from content.json, shown with its small cover
+  when releases[0] has a "cover" path such as /img/zambezi.jpg, 240 px);
+  from release_date with no
   spotify_url (no "Out now" claim, button opens the artist profile); from
   release_date with spotify_url ("Out now", Listen on Spotify). Put the
   track link in spotify_url only after the track plays on Spotify. To add
@@ -67,3 +69,5 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
   fallback, add the cover to /img (1000 px JPEG), the .ics file and one
   200 line in _redirects. Same in-app Spotify logic as /listen: do not
   change it without a phone test. noindex, no cookies, no analytics.
+  No AI line on these pages: AI is declared where a platform, form or its
+  terms ask or require it, not volunteered elsewhere (Tak, 13 Dec 2026).
