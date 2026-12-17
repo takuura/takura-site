@@ -85,7 +85,7 @@ a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
   <a class="latest" id="latest" data-ev="latest" href="#" hidden><span class="latest-label" id="latest-label"></span><span class="latest-title" id="latest-title"></span></a>
   <!-- Next release card. No date logic: on release day, flip it manually (to an Out now card)
        after the track plays on Spotify, together with the release page. -->
-  <a class="latest has-cover" id="next-release" data-ev="next-release" href="/no-gravity"><img class="latest-cover" src="/img/no-gravity.jpg" width="48" height="48" alt=""><span class="latest-text"><span class="latest-title">Out 8 January: No Gravity</span></span></a>
+  <a class="latest has-cover" id="next-release" data-ev="next-release" href="/no-gravity"><img class="latest-cover" src="/img/no-gravity.jpg" width="48" height="48" alt=""><span class="latest-text"><span class="latest-title">Out 8 January: No&nbsp;Gravity</span></span></a>
   <a class="btn" data-ev="youtube" href="https://www.youtube.com/@takuradj">Watch on YouTube</a>
   <a class="btn" data-ev="soundcloud" href="https://soundcloud.com/takuura">DJ mixes on SoundCloud</a>
   <a class="btn" data-ev="boomplay" href="https://www.boomplay.com/artists/EQLgUXlcOEA8tj08YErFC1cM">Listen on Boomplay</a>
@@ -122,11 +122,10 @@ a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
 })();
 </script>
 <script>
-/* Carry the campaign query string to the release page. Plain /no-gravity works without JavaScript. */
-(function () {
-  var s = window.location.search;
-  if (/^\?[A-Za-z0-9_=&.%~+-]*$/.test(s)) document.getElementById('next-release').setAttribute('href', '/no-gravity' + s);
-})();
+/* Carry only approved UTM keys (utm_source, utm_medium, utm_campaign, utm_content, utm_term,
+   each up to 100 characters) to the release page. Everything else (fbclid and so on) is dropped.
+   With no UTM keys the link stays plain /no-gravity, which also works without JavaScript. */
+(function () { var a = document.getElementById('next-release'); if (!a || !window.URLSearchParams) return; var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']; var src = new URLSearchParams(window.location.search), out = new URLSearchParams(); keys.forEach(function (k) { var v = src.get(k); if (v && v.length <= 100) out.set(k, v); }); var q = out.toString(); if (q) a.setAttribute('href', '/no-gravity?' + q); })();
 </script>
 </body>
 </html>
