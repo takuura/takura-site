@@ -71,3 +71,5 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
   change it without a phone test. noindex, no cookies, no analytics.
   No AI line on these pages: AI is declared where a platform, form or its
   terms ask or require it, not volunteered elsewhere (Tak, 13 Dec 2026).
+- 404.html is the branded not-found page (Netlify serves it for unknown paths; no catch-all redirect).
+- On release day the /listen "Out 8 January" card flips manually, together with the release page.

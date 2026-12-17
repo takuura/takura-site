@@ -105,7 +105,7 @@
     add(el('p', 'hint', HINT), box);
     if (!reached) {
       var det = add(el('details', 'remind'), box);
-      det.appendChild(el('summary', 'btn', 'Remind me on ' + dayMonth, { 'data-ev': 'remind' }));
+      det.appendChild(el('summary', 'btn', 'Add to calendar: ' + dayMonth, { 'data-ev': 'remind' }));
       var next = new Date(rel.getFullYear(), rel.getMonth(), rel.getDate() + 1);
       var gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(d.title + ' by ' + ARTIST_NAME + ' is out today') +
         '&dates=' + ymd(rel) + '/' + ymd(next) + '&details=' + encodeURIComponent('Listen: ' + page);

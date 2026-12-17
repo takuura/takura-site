@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found | TAKüRA</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #0a0a0a; --fg: #f5f1e8; --muted: rgba(245, 241, 232, 0.6); --line: rgba(245, 241, 232, 0.35); --gold: #C9A84C; --gold2: #E8C84E; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body {
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px max(20px, env(safe-area-inset-right, 0px)) 32px max(20px, env(safe-area-inset-left, 0px));
+  text-align: center;
+}
+.wrap { width: 100%; max-width: 360px; }
+.logo { font-size: 40px; font-weight: 600; letter-spacing: 0.04em; margin: 0 0 8px; line-height: 1.15; }
+.logo span { color: var(--gold); }
+.msg { font-size: 16px; font-weight: 300; color: var(--fg); margin: 0 0 28px; }
+.btn {
+  display: flex; align-items: center; justify-content: center; min-height: 44px; width: 100%; padding: 14px 20px; border-radius: 999px;
+  font-size: 16px; font-weight: 600; text-decoration: none; margin: 0 0 12px;
+  border: 1px solid var(--line); color: var(--fg);
+}
+.btn:active { background: rgba(245, 241, 232, 0.08); }
+.btn-main { background: var(--gold); border-color: var(--gold); color: #0a0a0a; }
+.btn-main:active { background: var(--gold2); }
+a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="logo" role="img" aria-label="TAKüRA">TAK<span aria-hidden="true">ü</span>RA</div>
+  <h1 class="msg">That page is not here.</h1>
+  <a class="btn btn-main" href="/listen">Listen to TAKüRA</a>
+  <a class="btn" href="/">Go to takura.live</a>
+</main>
+</body>
+</html>

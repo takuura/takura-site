@@ -60,14 +60,17 @@ body {
 .btn-spotify { background: var(--gold); border-color: var(--gold); color: #0a0a0a; font-size: 17px; padding: 18px 20px; }
 .btn-spotify:active { background: var(--gold2); }
 .btn-quiet { font-weight: 400; color: var(--muted); }
-.fallback { display: none; margin: -2px 0 14px; font-size: 13px; font-weight: 300; color: var(--muted); }
+.fallback { display: none; margin: -2px 0 14px; font-size: 14px; font-weight: 300; color: var(--muted); }
 .in-app .fallback { display: block; }
-.fallback a { color: var(--muted); text-decoration: underline; }
+.fallback a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; color: var(--muted); text-decoration: underline; }
 .latest { display: block; width: 100%; padding: 12px 18px; margin: 0 0 18px; border-radius: 16px; border: 1px solid rgba(201, 168, 76, 0.45); text-decoration: none; color: var(--fg); text-align: center; }
 .latest[hidden] { display: none; }
 .latest:active { background: rgba(201, 168, 76, 0.1); }
-.latest-label { display: block; font-size: 11px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin: 0 0 2px; }
+.latest-label { display: block; font-size: 14px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin: 0 0 2px; }
 .latest-title { display: block; font-size: 16px; font-weight: 600; }
+.latest.has-cover { display: flex; align-items: center; gap: 14px; text-align: left; padding: 10px 14px; min-height: 44px; }
+.latest-cover { flex: none; width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: #1a1a1a; }
+.latest-text { display: block; min-width: 0; }
 a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
 </style>
 </head>
@@ -80,6 +83,9 @@ a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
   <a class="btn btn-spotify" id="spotify" data-ev="spotify" href="https://open.spotify.com/artist/1iq9yDMpLxNUPaKEHcXd7o">Listen on Spotify</a>
   <p class="fallback">No Spotify app? <a id="web-fallback" href="https://open.spotify.com/artist/1iq9yDMpLxNUPaKEHcXd7o">Continue in browser</a></p>
   <a class="latest" id="latest" data-ev="latest" href="#" hidden><span class="latest-label" id="latest-label"></span><span class="latest-title" id="latest-title"></span></a>
+  <!-- Next release card. No date logic: on release day, flip it manually (to an Out now card)
+       after the track plays on Spotify, together with the release page. -->
+  <a class="latest has-cover" id="next-release" data-ev="next-release" href="/no-gravity"><img class="latest-cover" src="/img/no-gravity.jpg" width="48" height="48" alt=""><span class="latest-text"><span class="latest-title">Out 8 January: No&nbsp;Gravity</span></span></a>
   <a class="btn" data-ev="youtube" href="https://www.youtube.com/@takuradj">Watch on YouTube</a>
   <a class="btn" data-ev="soundcloud" href="https://soundcloud.com/takuura">DJ mixes on SoundCloud</a>
   <a class="btn" data-ev="boomplay" href="https://www.boomplay.com/artists/EQLgUXlcOEA8tj08YErFC1cM">Listen on Boomplay</a>
@@ -114,6 +120,12 @@ a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
     }).catch(function () {});
   } catch (e) {}
 })();
+</script>
+<script>
+/* Carry only approved UTM keys (utm_source, utm_medium, utm_campaign, utm_content, utm_term,
+   each up to 100 characters) to the release page. Everything else (fbclid and so on) is dropped.
+   With no UTM keys the link stays plain /no-gravity, which also works without JavaScript. */
+(function () { var a = document.getElementById('next-release'); if (!a || !window.URLSearchParams) return; var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']; var src = new URLSearchParams(window.location.search), out = new URLSearchParams(); keys.forEach(function (k) { var v = src.get(k); if (v && v.length <= 100) out.set(k, v); }); var q = out.toString(); if (q) a.setAttribute('href', '/no-gravity?' + q); })();
 </script>
 </body>
 </html>
