@@ -11,13 +11,13 @@ body {
 }
 [hidden] { display: none !important; }
 .wrap { width: 100%; max-width: 360px; }
-.brand { display: inline-block; font-size: 18px; font-weight: 600; letter-spacing: 0.08em; color: var(--fg); text-decoration: none; margin: 0 0 12px; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 18px; font-weight: 600; letter-spacing: 0.08em; color: var(--fg); text-decoration: none; margin: 0 0 4px; }
 .brand span { color: var(--gold); }
 .cover { display: block; width: 100%; max-width: 208px; height: auto; aspect-ratio: 1 / 1; margin: 0 auto 14px; border-radius: 12px; object-fit: cover; background: #1a1a1a; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6); }
-.eyebrow { font-size: 11px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
+.eyebrow { font-size: 14px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; text-wrap: balance; }
 .title { font-size: 28px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.15; margin: 0 0 4px; text-wrap: balance; }
 .tagline { font-size: 14px; font-weight: 300; color: var(--fg); margin: 0 0 2px; }
-.meta { font-size: 12px; font-weight: 300; color: var(--muted); margin: 0; }
+.meta { font-size: 14px; font-weight: 300; color: var(--muted); margin: 0; }
 .actions { margin: 16px 0 0; }
 .btn {
   display: block; width: 100%; padding: 15px 20px; border-radius: 999px;
@@ -27,22 +27,23 @@ body {
 .btn:active { background: rgba(245, 241, 232, 0.08); }
 .btn-main { background: var(--gold); border-color: var(--gold); color: #0a0a0a; font-size: 17px; padding: 17px 20px; }
 .btn-main:active { background: var(--gold2); }
-.hint { font-size: 13px; font-weight: 300; color: var(--muted); margin: -2px 0 14px; line-height: 1.5; }
-.fallback { display: none; margin: -2px 0 12px; font-size: 13px; font-weight: 300; color: var(--muted); }
+.hint { font-size: 14px; font-weight: 300; color: var(--muted); margin: -2px 0 14px; line-height: 1.5; }
+.fallback { display: none; margin: -2px 0 12px; font-size: 14px; font-weight: 300; color: var(--muted); }
 .in-app .fallback { display: block; }
-.fallback a { color: var(--muted); text-decoration: underline; }
+.fallback a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; color: var(--muted); text-decoration: underline; }
 .remind { margin: 0 0 12px; }
 .remind summary { list-style: none; }
 .remind summary::-webkit-details-marker { display: none; }
 .remind[open] summary { margin-bottom: 8px; }
-.remind-links { font-size: 14px; font-weight: 300; margin: 0 0 6px; line-height: 2; }
-.remind-links a { color: var(--fg); text-decoration: underline; margin: 0 8px; white-space: nowrap; }
-.latest { display: block; width: 100%; padding: 11px 18px; margin: 0 0 12px; border-radius: 16px; border: 1px solid rgba(201, 168, 76, 0.45); text-decoration: none; color: var(--fg); text-align: center; }
+.remind-links { font-size: 14px; font-weight: 300; margin: 0 0 6px; line-height: 1.4; }
+.remind-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--fg); text-decoration: underline; white-space: nowrap; }
+.latest { display: flex; align-items: center; justify-content: center; min-height: 44px; width: 100%; padding: 11px 18px; margin: 0 0 12px; border-radius: 16px; border: 1px solid rgba(201, 168, 76, 0.45); text-decoration: none; color: var(--fg); text-align: center; }
 .latest:active { background: rgba(201, 168, 76, 0.1); }
 .latest-text { display: block; min-width: 0; }
-.latest.has-cover { display: flex; align-items: center; gap: 14px; text-align: left; padding: 10px 14px; }
+.latest:not(.has-cover) .latest-text { text-align: center; }
+.latest.has-cover { display: flex; align-items: center; justify-content: flex-start; gap: 14px; text-align: left; padding: 10px 14px; }
 .latest-cover { flex: none; width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: #1a1a1a; }
-.latest-label { display: block; font-size: 11px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin: 0 0 2px; }
+.latest-label { display: block; font-size: 14px; font-weight: 400; letter-spacing: 0.1em; text-wrap: balance; text-transform: uppercase; color: var(--gold); margin: 0 0 2px; }
 .latest-title { display: block; font-size: 16px; font-weight: 600; }
-.more { display: inline-block; font-size: 13px; font-weight: 300; color: var(--muted); text-decoration: underline; margin: 6px 0 0; }
+.more { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 300; color: var(--muted); text-decoration: underline; margin: 2px 0 0; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
