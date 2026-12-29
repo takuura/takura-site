@@ -43,15 +43,20 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
   "Members' Club Evening Set" at 67 Pall Mall Singapore.
 - No superlatives or private-event claims without a source.
 - /listen (listen.html) is the links page for the Instagram bio: avatar
-  and wordmark, Listen on Spotify first, an Out now card read from
-  content.json releases[0], then YouTube, SoundCloud, Boomplay and
-  International bookings. Every browser sees it. In in-app browsers
+  and wordmark, then the gold button that plays the newest released
+  single on Spotify ("Play Zambezi on Spotify", a track link), then
+  "Latest Radar mix on SoundCloud" (href /radar, a 302 line in _redirects
+  that is repointed to the newest Radar mix each week), the next-release
+  card, then YouTube, SoundCloud, Boomplay and International bookings.
+  On release day change the track in three places together (KIND and ID
+  in the head script, the button and the fallback link) with the
+  next-release card. Every browser sees it. In in-app browsers
   (Instagram, Facebook, TikTok) the Spotify button opens the Spotify app
   (Android intent, iOS spotify: link); do not change that logic without
   a phone test. It is noindex, sets no cookies and runs no analytics.
   The links carry data-ev names for future click counting, which needs
-  an account owned by Tak first. Keep the artist ID 1iq9yDMpLxNUPaKEHcXd7o
-  in sync.
+  an account owned by Tak first. The artist ID is 1iq9yDMpLxNUPaKEHcXd7o
+  (release pages still use it).
 - Release link pages (first one: /no-gravity, no-gravity.html) are the
   one link for a release, in place of a distributor smart link. Shared
   template: release.js builds the page and release.css styles it. Each

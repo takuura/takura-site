@@ -18,15 +18,19 @@
    app (Android intent, iOS spotify: link) and a small link keeps the web
    player as a fallback. Do not change this logic without a phone test. */
 (function () {
-  var ID = '1iq9yDMpLxNUPaKEHcXd7o';
-  var WEB = 'https://open.spotify.com/artist/' + ID;
+  /* The gold button plays the newest released single. On release day change
+     KIND and ID here, and the button and fallback link in the body, together
+     with the next-release card. Artist ID, for reference: 1iq9yDMpLxNUPaKEHcXd7o */
+  var KIND = 'track';
+  var ID = '1BYOmhgw2mbn9C8xPrTnA7';
+  var WEB = 'https://open.spotify.com/' + KIND + '/' + ID;
   var ua = navigator.userAgent || '';
   var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|TikTok|musical_ly|BytedanceWebview|Snapchat/i.test(ua);
   var android = /Android/i.test(ua);
   var ios = /iPhone|iPad|iPod/i.test(ua);
   var app = android
-    ? 'intent://open.spotify.com/artist/' + ID + '#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url=' + encodeURIComponent(WEB) + ';end'
-    : (ios ? 'spotify:artist:' + ID : WEB);
+    ? 'intent://open.spotify.com/' + KIND + '/' + ID + '#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url=' + encodeURIComponent(WEB) + ';end'
+    : (ios ? 'spotify:' + KIND + ':' + ID : WEB);
   window.__listen = { inApp: inApp, app: app, web: WEB, android: android, ios: ios };
   if (inApp) document.documentElement.className = 'in-app';
 })();
@@ -80,9 +84,10 @@ a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
   <h1 class="logo">TAK<span>ü</span>RA</h1>
   <p class="tag">Soulful Afro House</p>
   <p class="official">Official links</p>
-  <a class="btn btn-spotify" id="spotify" data-ev="spotify" href="https://open.spotify.com/artist/1iq9yDMpLxNUPaKEHcXd7o">Listen on Spotify</a>
-  <p class="fallback">No Spotify app? <a id="web-fallback" href="https://open.spotify.com/artist/1iq9yDMpLxNUPaKEHcXd7o">Continue in browser</a></p>
-  <a class="latest" id="latest" data-ev="latest" href="#" hidden><span class="latest-label" id="latest-label"></span><span class="latest-title" id="latest-title"></span></a>
+  <a class="btn btn-spotify" id="spotify" data-ev="spotify" href="https://open.spotify.com/track/1BYOmhgw2mbn9C8xPrTnA7">Play Zambezi on Spotify</a>
+  <p class="fallback">No Spotify app? <a id="web-fallback" href="https://open.spotify.com/track/1BYOmhgw2mbn9C8xPrTnA7">Continue in browser</a></p>
+  <!-- Latest Radar mix. /radar is one line in _redirects, repointed each week to the newest mix. -->
+  <a class="btn" data-ev="radar" href="/radar">Latest Radar mix on SoundCloud</a>
   <!-- Next release card. No date logic: on release day, flip it manually (to an Out now card)
        after the track plays on Spotify, together with the release page. -->
   <a class="latest has-cover" id="next-release" data-ev="next-release" href="/no-gravity"><img class="latest-cover" src="/img/no-gravity.jpg" width="48" height="48" alt=""><span class="latest-text"><span class="latest-title">Out 8 January: No&nbsp;Gravity</span></span></a>
@@ -98,27 +103,6 @@ a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
     document.getElementById('spotify').setAttribute('href', l.app);
     document.getElementById('web-fallback').setAttribute('href', l.web);
   }
-  /* "Out now" line: the newest release in content.json (releases[0]).
-     Any failure leaves the line hidden. */
-  try {
-    fetch('/content.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      var r = d && d.releases && d.releases[0];
-      var u = r && r.links && r.links[0] && r.links[0].url;
-      var m = /^https:\/\/open\.spotify\.com\/(track|album)\/([A-Za-z0-9]+)/.exec(u || '');
-      if (!r || !r.title || !m) return;
-      var kind = m[1], id = m[2], web = 'https://open.spotify.com/' + kind + '/' + id, href = web;
-      if (l.inApp) {
-        href = l.android
-          ? 'intent://open.spotify.com/' + kind + '/' + id + '#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url=' + encodeURIComponent(web) + ';end'
-          : (l.ios ? 'spotify:' + kind + ':' + id : web);
-      }
-      var a = document.getElementById('latest');
-      document.getElementById('latest-label').textContent = r.eyebrow || 'Latest release';
-      document.getElementById('latest-title').textContent = r.title;
-      a.setAttribute('href', href);
-      a.hidden = false;
-    }).catch(function () {});
-  } catch (e) {}
 })();
 </script>
 <script>
