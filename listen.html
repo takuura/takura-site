@@ -45,8 +45,8 @@ html, body { margin: 0; background: var(--bg); color: var(--fg); }
 body {
   font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   min-height: 100vh; min-height: 100dvh;
-  display: flex; align-items: center; justify-content: center;
-  padding: 32px max(20px, env(safe-area-inset-right, 0px)) 32px max(20px, env(safe-area-inset-left, 0px));
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 28px max(20px, env(safe-area-inset-right, 0px)) 32px max(20px, env(safe-area-inset-left, 0px));
   text-align: center;
 }
 .wrap { width: 100%; max-width: 360px; }
@@ -55,26 +55,22 @@ body {
 .logo span { color: var(--gold); }
 .tag { font-size: 13px; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
 .official { font-size: 11px; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin: 0 0 28px; }
-.btn {
-  display: block; width: 100%; padding: 16px 20px; border-radius: 999px;
-  font-size: 16px; font-weight: 600; text-decoration: none; margin: 0 0 12px;
-  border: 1px solid var(--line); color: var(--fg);
+.row {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 11px 16px 11px 12px;
+  margin: 0 0 12px; border-radius: 16px; border: 1px solid var(--line); color: var(--fg);
+  font-size: 16px; font-weight: 600; line-height: 1.3; text-align: left; text-decoration: none;
 }
-.btn:active { background: rgba(245, 241, 232, 0.08); }
-.btn-spotify { background: var(--gold); border-color: var(--gold); color: #0a0a0a; font-size: 17px; padding: 18px 20px; }
-.btn-spotify:active { background: var(--gold2); }
-.btn-quiet { font-weight: 400; color: var(--muted); }
+.row:active { background: rgba(245, 241, 232, 0.08); }
+.row span { min-width: 0; }
+.tile { flex: none; width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: #1a1a1a; }
+.row-small { min-height: 58px; padding-top: 8px; padding-bottom: 8px; margin-bottom: 10px; font-size: 15px; font-weight: 400; }
+.row-small .tile { width: 40px; height: 40px; margin: 0 4px; }
+.row-gap { margin-bottom: 24px; }
+.row-spotify { background: var(--gold); border-color: var(--gold); color: #0a0a0a; font-size: 17px; }
+.row-spotify:active { background: var(--gold2); }
 .fallback { display: none; margin: -2px 0 14px; font-size: 14px; font-weight: 300; color: var(--muted); }
 .in-app .fallback { display: block; }
 .fallback a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; color: var(--muted); text-decoration: underline; }
-.latest { display: block; width: 100%; padding: 12px 18px; margin: 0 0 18px; border-radius: 16px; border: 1px solid rgba(201, 168, 76, 0.45); text-decoration: none; color: var(--fg); text-align: center; }
-.latest[hidden] { display: none; }
-.latest:active { background: rgba(201, 168, 76, 0.1); }
-.latest-label { display: block; font-size: 14px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin: 0 0 2px; }
-.latest-title { display: block; font-size: 16px; font-weight: 600; }
-.latest.has-cover { display: flex; align-items: center; gap: 14px; text-align: left; padding: 10px 14px; min-height: 44px; }
-.latest-cover { flex: none; width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: #1a1a1a; }
-.latest-text { display: block; min-width: 0; }
 a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
 </style>
 </head>
@@ -84,17 +80,18 @@ a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
   <h1 class="logo">TAK<span>ü</span>RA</h1>
   <p class="tag">Soulful Afro House</p>
   <p class="official">Official links</p>
-  <a class="btn btn-spotify" id="spotify" data-ev="spotify" href="https://open.spotify.com/track/1BYOmhgw2mbn9C8xPrTnA7">Play Zambezi on Spotify</a>
+  <a class="row row-spotify" id="spotify" data-ev="spotify" href="https://open.spotify.com/track/1BYOmhgw2mbn9C8xPrTnA7"><img class="tile" src="/img/tile-zambezi.jpg" width="48" height="48" alt=""><span>Play Zambezi on Spotify</span></a>
   <p class="fallback">No Spotify app? <a id="web-fallback" href="https://open.spotify.com/track/1BYOmhgw2mbn9C8xPrTnA7">Continue in browser</a></p>
-  <!-- Latest Radar mix. /radar is one line in _redirects, repointed each week to the newest mix. -->
-  <a class="btn" data-ev="radar" href="/radar">Latest Radar mix on SoundCloud</a>
+  <!-- Latest Radar mix. /radar is one line in _redirects, repointed each week to the newest mix;
+       replace img/tile-radar.jpg (160 px) with its cover in the same change. -->
+  <a class="row" data-ev="radar" href="/radar"><img class="tile" src="/img/tile-radar.jpg" width="48" height="48" alt=""><span>Latest Radar mix on SoundCloud</span></a>
   <!-- Next release card. No date logic: on release day, flip it manually (to an Out now card)
        after the track plays on Spotify, together with the release page. -->
-  <a class="latest has-cover" id="next-release" data-ev="next-release" href="/no-gravity"><img class="latest-cover" src="/img/no-gravity.jpg" width="48" height="48" alt=""><span class="latest-text"><span class="latest-title">Out 8 January: No&nbsp;Gravity</span></span></a>
-  <a class="btn" data-ev="youtube" href="https://www.youtube.com/@takuradj">Watch on YouTube</a>
-  <a class="btn" data-ev="soundcloud" href="https://soundcloud.com/takuura">DJ mixes on SoundCloud</a>
-  <a class="btn" data-ev="boomplay" href="https://www.boomplay.com/artists/EQLgUXlcOEA8tj08YErFC1cM">Listen on Boomplay</a>
-  <a class="btn btn-quiet" data-ev="bookings" href="/bookings">International bookings</a>
+  <a class="row row-gap" id="next-release" data-ev="next-release" href="/no-gravity"><img class="tile" src="/img/tile-no-gravity.jpg" width="48" height="48" alt=""><span>Out 8 January: No&nbsp;Gravity</span></a>
+  <a class="row row-small" data-ev="youtube" href="https://www.youtube.com/@takuradj"><img class="tile" src="/img/tile-video.jpg" width="48" height="48" alt=""><span>Watch on YouTube</span></a>
+  <a class="row row-small" data-ev="soundcloud" href="https://soundcloud.com/takuura"><img class="tile" src="/img/tile-decks.jpg" width="48" height="48" alt=""><span>DJ mixes on SoundCloud</span></a>
+  <a class="row row-small" data-ev="boomplay" href="https://www.boomplay.com/artists/EQLgUXlcOEA8tj08YErFC1cM"><img class="tile" src="/img/tile-songs.jpg" width="48" height="48" alt=""><span>Listen on Boomplay</span></a>
+  <a class="row row-small" data-ev="bookings" href="/bookings"><img class="tile" src="/img/tile-bookings.jpg" width="48" height="48" alt=""><span>International bookings</span></a>
 </main>
 <script>
 (function () {
