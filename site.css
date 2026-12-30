@@ -30,10 +30,12 @@ h3{font-weight:600;font-size:20px;line-height:1.25}
 .sheet nav a{font-weight:700;font-size:clamp(34px,10.5vw,60px);line-height:1.12;padding:6px 0;text-decoration:none}
 .sheet .x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:var(--gut)}
 /* first screen */
-.hero{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:#5b3417}
-.hero .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+/* the photo stays one screen tall; the words start below his chin (--chin) and push the section taller if the phone uses big text */
+.hero{--min:540px;--h:max(var(--min),100vh);--chin:calc(var(--h)*.415);position:relative;min-height:var(--h);display:flex;align-items:flex-end;overflow:hidden;background:#12110E}
+@supports (height:100svh){.hero{--h:max(var(--min),100svh)}}
+.hero .still{position:absolute;inset:0;width:100%;height:var(--h);object-fit:cover;object-position:50% 20%}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:72%;background:linear-gradient(to top,rgba(18,17,14,.94) 8%,rgba(18,17,14,.66) 42%,rgba(18,17,14,0))}
-.hero .in{position:absolute;inset:auto 0 0;z-index:2;padding:0 var(--gut) calc(26px + env(safe-area-inset-bottom,0px));max-width:1240px;margin:0 auto}
+.hero .in{position:relative;z-index:2;width:100%;padding:calc(var(--chin) + 10px) var(--gut) calc(26px + env(safe-area-inset-bottom,0px));max-width:1240px;margin:0 auto}
 .hero h1{max-width:560px}
 .hero p{text-wrap:balance;font-weight:500;font-size:clamp(17px,1.7vw,22px);line-height:1.4;margin:16px 0 20px;max-width:26em}
 .hero .seen{font-size:15px;font-weight:500;margin:14px 0 0;color:#F5EEDC;max-width:none}
@@ -76,6 +78,7 @@ h3{font-weight:600;font-size:20px;line-height:1.25}
 .row strong{display:block;font-weight:600;font-size:18px;line-height:1.3}
 .row span{font-size:16px;line-height:1.4}
 /* films */
+#films .wrap{padding-top:0}
 .films{display:grid;gap:26px;margin-top:30px}
 .films h3{margin-top:14px}
 .films p{font-size:16px;color:#dccfb2}
@@ -169,32 +172,49 @@ footer>a{display:inline-block;margin-bottom:18px}
 .book h1{font-size:clamp(32px,3.9vw,54px)}
 
 /* first screen by shape, not by width: open foldables, tablets and short phones get the square photo, face on top and words below it */
-@media (min-aspect-ratio:56/100) and (max-aspect-ratio:1359/1000){
+@media (min-aspect-ratio:56/100) and (max-aspect-ratio:135999/100000){
+ .hero{--chin:max(38vw,calc(var(--h)*.38))}
  .hero .still{object-position:50% 0}
  .hero h1{max-width:min(560px,64vh);max-width:min(560px,64svh)}
+ .hero .acts{max-width:none}
  .hero p{margin:10px 0 14px}
  .hero .in{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
  .hero .seen{margin:12px 0 0}
 }
-@media (min-aspect-ratio:56/100) and (max-aspect-ratio:1359/1000) and (max-height:760px) and (min-width:560px){.hero .seen{display:none}}
-@media (min-aspect-ratio:56/100) and (max-aspect-ratio:1359/1000) and (min-width:720px){
+@media (min-aspect-ratio:56/100) and (max-aspect-ratio:135999/100000) and (max-height:760px) and (min-width:560px){.hero .seen{display:none}}
+@media (min-aspect-ratio:56/100) and (max-aspect-ratio:135999/100000) and (min-width:720px){
  .hero .acts{max-width:none;display:flex}
  .hero .acts .btn{flex:0 1 auto;padding-inline:24px}
 }
+/* narrow phones: move him left so the menu button clears his hat */
+@media (min-aspect-ratio:56/100) and (max-aspect-ratio:70/100){.hero .still{object-position:68% 0}}
+/* a short open foldable: all three buttons in one row */
+@media (min-aspect-ratio:56/100) and (max-aspect-ratio:135999/100000) and (min-width:640px) and (max-width:719px) and (max-height:560px){
+ .hero{--min:440px}
+ .hero .acts{display:flex}
+ .hero .acts .btn{flex:1 1 auto;padding-inline:12px;font-size:16px}
+}
 /* wide screens: words on the left, face on the right */
 @media (min-aspect-ratio:136/100){
- .hero{min-height:340px}
- .hero h1{max-width:min(560px,43vw)}
- .hero .acts{max-width:min(560px,46vw)}
- .hero p{max-width:min(26em,43vw)}
- .hero .in{padding-bottom:64px}
- .hero::after{height:100%;background:linear-gradient(to top,rgba(18,17,14,.86),rgba(18,17,14,0) 62%),linear-gradient(to right,rgba(18,17,14,.5),rgba(18,17,14,0) 60%)}
+ .hero{--min:340px}
+ /* --col ends before his hat brim, which starts at 43.5% of a wide screen */
+ .hero{--col:min(560px,35vw,calc(43.5vw - max(0px,50vw - 820px) - var(--gut)))}
+ .hero h1{max-width:var(--col)}
+ .hero p{max-width:max(var(--col),min(300px,41vw))}
+ .hero .acts{max-width:max(310px,var(--col))}
+ .hero .in{padding-top:24px;padding-bottom:64px;max-width:1640px}
+ .hero::after{height:100%;background:linear-gradient(to top,rgba(18,17,14,.55),rgba(18,17,14,0) 26%),linear-gradient(to right,rgba(18,17,14,.82) 12%,rgba(18,17,14,.5) 34%,rgba(18,17,14,0) 54%)}
 }
 @media (min-aspect-ratio:136/100) and (max-height:620px){
- .hero h1{max-width:min(400px,38vw)}
  .hero p{margin:10px 0 14px}
  .hero .in{padding-bottom:22px}
  .hero .acts .btn{padding:8px 12px;font-size:16px}
+}
+@media (min-aspect-ratio:21/10){.hero .still{object-position:50% 45%}}
+/* he moves across the film, so a narrow column would cut his face: up to 960 px the film runs full width above its words */
+@media (min-width:600px) and (max-width:960px){
+ .book{display:block}
+ .book .reel video{height:auto;min-height:0;max-height:70vh;aspect-ratio:16/9;object-position:50% 4%}
 }
 /* open foldables and small tablets: pictures sit beside their words, so one picture never fills the whole screen */
 @media (min-width:600px) and (max-width:760px){
@@ -202,7 +222,15 @@ footer>a{display:inline-block;margin-bottom:18px}
  .films{grid-template-columns:1fr 1fr;gap:18px}
  .zim .wrap{grid-template-columns:1fr 260px;gap:30px}
  .zim img{order:2;width:100%}
- .mixgrid{grid-template-columns:1.25fr 1fr;gap:18px 26px;align-items:center}
- .about img{aspect-ratio:4/3;object-position:50% 12%}
+ .mixgrid{grid-template-columns:1fr 1.06fr;gap:18px 22px;align-items:center}
+ .row{gap:12px}
+ .row b{flex-basis:60px;height:60px;border-radius:12px;font-size:19px}
+ .row b.live{font-size:16px}
+ .row strong{font-size:17px}
+ .about .wrap{grid-template-columns:44% 1fr;align-items:stretch}
+ .about img{height:100%;aspect-ratio:auto;object-position:50% 20%}
+ .about .txt{padding:44px var(--gut) 44px 28px;align-self:center}
+ .split img{object-position:18% 30%}
+ .two.mid{grid-template-columns:1fr 230px;gap:28px;align-items:center}
  .photos{grid-template-columns:repeat(3,1fr)}
 }
