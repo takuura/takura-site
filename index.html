@@ -356,8 +356,9 @@
 </script>
 <link rel="preload" href="/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/poppins.css">
-<link rel="preload" as="image" href="/img/hero-phone.jpg" media="(max-width: 760px)">
-<link rel="preload" as="image" href="/img/hero-wide.jpg" media="(min-width: 761px)">
+<link rel="preload" as="image" href="/img/hero-phone.jpg" media="(max-aspect-ratio: 5599/10000)">
+<link rel="preload" as="image" href="/img/hero-square.jpg" media="(min-aspect-ratio: 56/100) and (max-aspect-ratio: 1359/1000)">
+<link rel="preload" as="image" href="/img/hero-wide.jpg" media="(min-aspect-ratio: 136/100)">
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
@@ -380,7 +381,7 @@
 </dialog>
 <main>
 <section class="hero" id="hero">
-  <picture><source media="(min-width:761px)" srcset="/img/hero-wide.jpg"><img class="still" src="/img/hero-phone.jpg" alt="TAKüRA in a tan hat, smiling behind the decks"></picture>
+  <picture><source media="(min-aspect-ratio:136/100)" srcset="/img/hero-wide.jpg"><source media="(min-aspect-ratio:56/100)" srcset="/img/hero-square.jpg"><img class="still" src="/img/hero-phone.jpg" alt="TAKüRA in a tan hat, smiling behind the decks"></picture>
   <div class="in">
     <h1><svg class="name" role="img" aria-label="TAKüRA"><use href="#name"/></svg></h1>
     <p>Zimbabwean Afro House DJ and producer in Singapore. Shona originals. Weekly mixes.</p>
