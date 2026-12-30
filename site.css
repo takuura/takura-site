@@ -39,9 +39,10 @@ h3{font-weight:600;font-size:20px;line-height:1.25}
 .hero h1{max-width:560px}
 .hero p{text-wrap:balance;font-weight:500;font-size:clamp(17px,1.7vw,22px);line-height:1.4;margin:16px 0 20px;max-width:26em}
 .hero .seen{font-size:15px;font-weight:500;margin:14px 0 0;color:#F5EEDC;max-width:none}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px}
-.acts .gold{grid-column:1/-1}
-.acts .btn{padding:12px 10px;white-space:nowrap;gap:9px}
+/* two equal buttons in a row; with big phone text they stack instead of spilling out */
+.acts{display:flex;flex-wrap:wrap;gap:12px;max-width:560px}
+.acts .btn{flex:1 1 calc(50% - 6px);min-width:max-content;max-width:100%;padding:12px 10px;white-space:nowrap;gap:9px}
+.acts .gold,.acts .wide{flex:1 1 100%;min-width:0;white-space:normal}
 .acts .btn img{width:40px;height:40px;border-radius:8px}
 .acts .btn:has(img){padding-block:7px}
 .pause{position:absolute;z-index:3;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(18,17,14,.6);display:grid;place-items:center}
@@ -157,8 +158,8 @@ footer p{font-size:15px;margin-top:20px;color:#c9bb9d}
  .facts.cols{grid-template-columns:1fr 1fr;gap:26px 60px}
  .rel{grid-template-columns:1fr 1fr;gap:26px 60px}
  .photos{grid-template-columns:repeat(3,1fr);gap:22px}
- .lead-in .reel video{min-height:720px}
 }
+@media (min-width:1110px){.lead-in .reel video{min-height:720px}}
 .kit .acts{margin-top:24px}
 .row[hidden]{display:none}
 footer>a{display:inline-block;margin-bottom:18px}
@@ -167,7 +168,6 @@ footer>a{display:inline-block;margin-bottom:18px}
 .past+ul{margin-top:12px}
 .bar:not(.on) .home{visibility:hidden}
 .row b{text-decoration:none}
-.acts .wide{grid-column:1/-1}
 .note{margin-top:22px;max-width:34em}
 .book h1{font-size:clamp(32px,3.9vw,54px)}
 
@@ -183,16 +183,15 @@ footer>a{display:inline-block;margin-bottom:18px}
 }
 @media (min-aspect-ratio:56/100) and (max-aspect-ratio:135999/100000) and (max-height:760px) and (min-width:560px){.hero .seen{display:none}}
 @media (min-aspect-ratio:56/100) and (max-aspect-ratio:135999/100000) and (min-width:720px){
- .hero .acts{max-width:none;display:flex}
- .hero .acts .btn{flex:0 1 auto;padding-inline:24px}
+ .hero .acts{max-width:none}
+ .hero .acts .btn{flex:0 1 auto;min-width:max-content;padding-inline:24px;white-space:nowrap}
 }
 /* narrow phones: move him left so the menu button clears his hat */
 @media (min-aspect-ratio:56/100) and (max-aspect-ratio:70/100){.hero .still{object-position:68% 0}}
 /* a short open foldable: all three buttons in one row */
 @media (min-aspect-ratio:56/100) and (max-aspect-ratio:135999/100000) and (min-width:640px) and (max-width:719px) and (max-height:560px){
  .hero{--min:440px}
- .hero .acts{display:flex}
- .hero .acts .btn{flex:1 1 auto;padding-inline:12px;font-size:16px}
+ .hero .acts .btn{flex:1 1 auto;min-width:max-content;padding-inline:12px;font-size:16px;white-space:nowrap}
 }
 /* wide screens: words on the left, face on the right */
 @media (min-aspect-ratio:136/100){
@@ -202,6 +201,7 @@ footer>a{display:inline-block;margin-bottom:18px}
  .hero h1{max-width:var(--col)}
  .hero p{max-width:max(var(--col),min(300px,41vw))}
  .hero .acts{max-width:max(310px,var(--col))}
+ .hero .seen{max-width:var(--col)}
  .hero .in{padding-top:24px;padding-bottom:64px;max-width:1640px}
  .hero::after{height:100%;background:linear-gradient(to top,rgba(18,17,14,.55),rgba(18,17,14,0) 26%),linear-gradient(to right,rgba(18,17,14,.82) 12%,rgba(18,17,14,.5) 34%,rgba(18,17,14,0) 54%)}
 }
@@ -211,10 +211,14 @@ footer>a{display:inline-block;margin-bottom:18px}
  .hero .acts .btn{padding:8px 12px;font-size:16px}
 }
 @media (min-aspect-ratio:21/10){.hero .still{object-position:50% 45%}}
-/* he moves across the film, so a narrow column would cut his face: up to 960 px the film runs full width above its words */
-@media (min-width:600px) and (max-width:960px){
- .book{display:block}
- .book .reel video{height:auto;min-height:0;max-height:70vh;aspect-ratio:16/9;object-position:50% 4%}
+/* he moves across the film, so a narrow column would cut his face: until the column is wide enough, the film runs full width above its words */
+@media (min-width:600px) and (max-width:1023px){
+ .lead-in.book{display:block}
+ .lead-in.book .reel video{height:auto;min-height:0;max-height:70vh;aspect-ratio:16/9;object-position:50% 4%}
+}
+@media (min-width:600px) and (max-width:1365px){
+ .book:not(.lead-in){display:block}
+ .book:not(.lead-in) .reel video{height:auto;min-height:0;max-height:70vh;aspect-ratio:16/9;object-position:50% 4%}
 }
 /* open foldables and small tablets: pictures sit beside their words, so one picture never fills the whole screen */
 @media (min-width:600px) and (max-width:760px){

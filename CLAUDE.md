@@ -111,4 +111,4 @@ The first screen is laid out by screen SHAPE (aspect ratio), not by width, becau
 - Wider than 1.36: `hero-wide.jpg`, words left, face right.
 Before any change to the first screen, check that no word or button touches his face at 375x553, 390x844, 643x473 and 643x589 (OPPO Find N6 open), 768x712, 768x1024, 844x390, 1024x768, 1280x600 and 1440x900.
 Check again with the phone text size at 130%: the photo stays one screen tall and the section grows, so bigger text moves down, never up.
-The booking film stays full width up to 960 px: he moves across it, so a narrow column cuts his face.
+The booking film stays full width until its column is wide enough (1024 px on bookings, 1366 px on the homepage): he moves from 33% to 84% of the frame, so a narrow column cuts his face.
