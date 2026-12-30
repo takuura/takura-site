@@ -57,6 +57,9 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
   The links carry data-ev names for future click counting, which needs
   an account owned by Tak first. The artist ID is 1iq9yDMpLxNUPaKEHcXd7o
   (release pages still use it).
+- Boomplay links use the phone page, boomplay.com/share/artist/... and
+  boomplay.com/share/playlist/..., never /artists/ or /playlists/: the
+  /artists/ page showed "No songs in artist" on Tak's phone, 30 Dec 2026.
 - Release link pages (first one: /no-gravity, no-gravity.html) are the
   one link for a release, in place of a distributor smart link. Shared
   template: release.js builds the page and release.css styles it. Each
