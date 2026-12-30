@@ -3,12 +3,27 @@
 TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
 
 ## Architecture
-- `index.html` is self-contained (inline CSS/JS/base64 images) and holds the
-  FALLBACK content. `content-loader.js` hydrates music/releases/dates from
-  `content.json` at runtime; if content.json is missing or invalid the
-  hardcoded HTML stays visible. Never let the two drift far apart.
-- `content.json` is the editing surface for mixes, releases, and dates.
-  Array order = display order. `updated_at` must be YYYY-MM-DD.
+- One look for the homepage, bookings and press kit: `site.css` (Poppins only,
+  no serif, no divider lines, name lettering approved 25 December 2026 and
+  frozen for 12 months). Release pages and /zim use `release.css`; /listen has
+  its own small style block with the same colours.
+- Colours: ink #12110E, cream #F8EFDA, gold #E0B040, indigo #40386A,
+  terracotta #9C4A30. The name is `img/takura-name.svg` (inline symbol on the
+  homepage), never typed letters.
+- `index.html` holds the FALLBACK content. `content-loader.js` fills the Radar
+  mixes, the songs shelf and the main button from `content.json`; if
+  content.json is missing or invalid the HTML in index.html stays visible.
+  Never let the two drift apart.
+- `content.json` is the editing surface. Array order = display order.
+  `radar[0]` is the newest mix and needs an image (960 x 540, img/radar-NNN.jpg);
+  `releases[0]` is the newest single and drives the main button; every release
+  needs a cover (480 px, img/cover-name.jpg), a Spotify link and a short
+  `meaning`. `updated_at` must be YYYY-MM-DD.
+- Films and mixes open in a player that loads nothing from YouTube until
+  tapped (youtube-nocookie). `img/playing.mp4` is studio film by Boban James,
+  12 March 2026, no sound; it loads only when it is on screen.
+- `press/` holds the photos people may download from the press kit. Credit
+  Boban James.
 - All SoundCloud URLs must be full `https://soundcloud.com/takuura/...`
   URLs. Shortlinks (on.soundcloud.com) are banned: there is a ghost
   profile risk. Playlist slugs spelled "takuera" are intentional.
@@ -25,7 +40,8 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
 ## Editing rules
 - Content updates (new mix, gig, release) belong in content.json, not
   index.html. When a release supersedes the "latest", also update the
-  meta description and About copy in index.html (they are hardcoded).
+  meta description and the first song in index.html, and the release list in
+  epk.html (they are hardcoded).
 - Brand: TAKüRA (u-umlaut), label Inner Moto, contact
   bookings@takura.live. Credential: WSET Level 2 Award in Wines,
   never write Level 3. No em dashes in new site copy.
@@ -47,7 +63,8 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
   single on Spotify ("Play Zambezi on Spotify", a track link), then
   "Latest Radar mix on SoundCloud" (href /radar, a 302 line in _redirects
   that is repointed to the newest Radar mix each week), the next-release
-  card, then YouTube, SoundCloud, Boomplay and International bookings.
+  card, then Follow TAKüRA on Spotify, the Zim Afro House playlist, YouTube,
+  SoundCloud, Boomplay and International bookings.
   On release day change the track in three places together (KIND and ID
   in the head script, the button and the fallback link) with the
   next-release card. Every browser sees it. In in-app browsers
@@ -58,8 +75,8 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
   an account owned by Tak first. The artist ID is 1iq9yDMpLxNUPaKEHcXd7o
   (release pages still use it).
 - Boomplay links use the phone page, boomplay.com/share/artist/... and
-  boomplay.com/share/playlist/..., never /artists/ or /playlists/: the
-  /artists/ page showed "No songs in artist" on Tak's phone, 30 Dec 2026.
+  boomplay.com/share/playlist/..., never /artists/ or /playlists/: the share
+  links open the right page on a phone (checked on Tak's phone, 30 Dec 2026).
 - Release link pages (first one: /no-gravity, no-gravity.html) are the
   one link for a release, in place of a distributor smart link. Shared
   template: release.js builds the page and release.css styles it. Each
@@ -82,6 +99,7 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
 - 404.html is the branded not-found page (Netlify serves it for unknown paths; no catch-all redirect).
 - On release day the /listen "Out 8 January" card flips manually, together with the release page.
 - Every /listen row carries a small square picture (img/tile-*.jpg, 160 px JPEG, shown at 48 px on the three
-  music rows and 40 px on the four link rows). One left edge for all rows; never ship a row without its tile.
-  Weekly: replace img/tile-radar.jpg with the newest Radar cover in the same change that repoints /radar.
+  music rows and 40 px on the six link rows). One left edge for all rows; never ship a row without its tile.
+  Weekly: replace img/tile-radar.jpg with the newest Radar cover in the same change that repoints /radar,
+  and put the new mix at the top of `radar` in content.json with its img/radar-NNN.jpg picture.
   Release day: replace img/tile-zambezi.jpg and img/tile-no-gravity.jpg along with the button text and links.

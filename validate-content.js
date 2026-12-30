@@ -1,4 +1,4 @@
-/* Schema validator for content.json. Mirrors content-loader.js v3 exactly.
+/* Schema validator for content.json. Mirrors content-loader.js v4.
    Run locally with: node validate-content.js
    Also run automatically by the GitHub Action on every commit touching content.json.
    Array order in content.json is the canonical display order. The curated
@@ -49,6 +49,12 @@ if (c.edits_playlist_url !== undefined && c.edits_playlist_url !== '' && !isTaku
 }
 if (!Array.isArray(c.music)) fail('music must be an array');
 if (!Array.isArray(c.releases)) fail('releases must be an array');
+if (!Array.isArray(c.radar) || c.radar.length === 0) fail('radar must list at least the newest mix');
+c.radar.forEach((m, i) => {
+  if (!m.title || !m.number) fail('radar[' + i + '] needs a title and a number');
+  if (!/^[\w-]{11}$/.test(m.youtube || '')) fail('radar[' + i + '] youtube must be the 11 character video ID');
+});
+if (!/^\/img\/[A-Za-z0-9._-]+$/.test(c.radar[0].image || '')) fail('radar[0] needs an image like /img/radar-018.jpg');
 if (!Array.isArray(c.dates)) fail('dates must be an array');
 if (c.dates.length === 0) fail('dates must have at least one entry');
 
@@ -59,6 +65,8 @@ c.music.forEach((m, i) => {
 
 c.releases.forEach((rel, i) => {
   if (!rel.title) fail('releases[' + i + '] missing title');
+  if (!(rel.links || []).some(l => l && l.text === 'Spotify' && /^https:\/\/open\.spotify\.com\/(track|album)\/[A-Za-z0-9]{22}$/.test(l.url))) fail('releases[' + i + '] needs a Spotify track or album link');
+  if (!rel.cover) fail('releases[' + i + '] needs a cover');
   if (rel.cover !== undefined && !/^\/img\/[A-Za-z0-9._-]+$/.test(rel.cover)) {
     fail('releases[' + i + '] cover is optional but must be a local path like /img/name.jpg');
   }
