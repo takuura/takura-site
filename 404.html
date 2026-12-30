@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found | TAKüRA</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a0a0a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#12110E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/poppins.css">
 <style>
-:root { --bg: #0a0a0a; --fg: #f5f1e8; --muted: rgba(245, 241, 232, 0.6); --line: rgba(245, 241, 232, 0.35); --gold: #C9A84C; --gold2: #E8C84E; }
+:root { --bg: #12110E; --fg: #F8EFDA; --muted: rgba(245, 241, 232, 0.6); --line: rgba(245, 241, 232, 0.35); --gold: #E0B040; --gold2: #EBC468; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--fg); }
 body {
@@ -21,8 +22,7 @@ body {
   text-align: center;
 }
 .wrap { width: 100%; max-width: 360px; }
-.logo { font-size: 40px; font-weight: 600; letter-spacing: 0.04em; margin: 0 0 8px; line-height: 1.15; }
-.logo span { color: var(--gold); }
+.logo { display: block; width: 220px; height: auto; margin: 0 auto 18px; }
 .msg { font-size: 16px; font-weight: 300; color: var(--fg); margin: 0 0 28px; }
 .btn {
   display: flex; align-items: center; justify-content: center; min-height: 44px; width: 100%; padding: 14px 20px; border-radius: 999px;
@@ -30,14 +30,14 @@ body {
   border: 1px solid var(--line); color: var(--fg);
 }
 .btn:active { background: rgba(245, 241, 232, 0.08); }
-.btn-main { background: var(--gold); border-color: var(--gold); color: #0a0a0a; }
+.btn-main { background: var(--gold); border-color: var(--gold); color: #12110E; }
 .btn-main:active { background: var(--gold2); }
 a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <div class="logo" role="img" aria-label="TAKüRA">TAK<span aria-hidden="true">ü</span>RA</div>
+  <img class="logo" src="/img/takura-name.svg" alt="TAKüRA" width="220" height="53">
   <h1 class="msg">That page is not here.</h1>
   <a class="btn btn-main" href="/listen">Listen to TAKüRA</a>
   <a class="btn" href="/">Go to takura.live</a>

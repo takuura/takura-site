@@ -71,7 +71,7 @@
   function add(node, parent) { (parent || frag).appendChild(node); return node; }
 
   var brand = add(el('a', 'brand', '', { href: '/listen', 'data-ev': 'brand', 'aria-label': ARTIST_NAME + ', official links' }));
-  brand.appendChild(document.createTextNode('TAK')); brand.appendChild(el('span', '', 'ü')); brand.appendChild(document.createTextNode('RA'));
+  var mark = document.createElement('img'); mark.src = '/img/takura-name.svg'; mark.alt = 'TAKüRA'; mark.width = 116; mark.height = 28; brand.appendChild(mark);
   if (isLocal(d.cover)) add(el('img', 'cover', '', { src: d.cover, width: '1000', height: '1000', alt: d.cover_alt || (d.title + ' cover') }));
   add(el('p', 'eyebrow', kind + ' · ' + (live ? 'Out now' : (reached ? 'Out ' + dayMonth : 'Out ' + longDate))));
   add(el('h1', 'title', d.title));

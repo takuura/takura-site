@@ -1,7 +1,28 @@
 {
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-30",
   "weekly_playlist_url": "https://soundcloud.com/takuura/sets/the-radar-takura",
   "weekly_playlist_label": "THE RADAR · Weekly Mix Series",
+  "radar": [
+    {
+      "number": "017",
+      "title": "Fresh on the Radar 017",
+      "note": "Back to back with DJ Synth",
+      "youtube": "aNPd3izyHrM",
+      "image": "/img/radar-017.jpg"
+    },
+    {
+      "number": "016",
+      "title": "Fresh on the Radar 016",
+      "note": "Back to back with DJ Synth",
+      "youtube": "MpCqFUCPtnQ"
+    },
+    {
+      "number": "015",
+      "title": "Fresh on the Radar 015",
+      "note": "One hour of Afro House",
+      "youtube": "D3a701kDppo"
+    }
+  ],
   "edits_playlist_url": "https://soundcloud.com/takuura/sets/edits-reworks-takuera",
   "edits_label": "Edits & Reworks",
   "music": [
@@ -25,7 +46,7 @@
     {
       "eyebrow": "Fifth Single · Out Now",
       "title": "Zambezi (Yerera)",
-      "cover": "/img/zambezi.jpg",
+      "cover": "/img/cover-zambezi.jpg",
       "label_line": "Inner Moto · 2026",
       "description": "Yerera is Shona for “flow.” Afro House at 122 BPM with Shona and English vocals for the river that flows through and along six southern African countries, closing on the crowd shout “Zambezi, simba redu!” (Zambezi, our strength). The fifth TAKüRA single, released 11 December 2026.",
       "links": [
@@ -33,7 +54,64 @@
           "text": "Spotify",
           "url": "https://open.spotify.com/track/1BYOmhgw2mbn9C8xPrTnA7"
         }
-      ]
+      ],
+      "meaning": "Yerera means flow."
+    },
+    {
+      "eyebrow": "Fourth Single · Out Now",
+      "title": "Dzoka",
+      "label_line": "Inner Moto · 2026",
+      "description": "Dzoka means “come back” in Shona. Peak-time Afro House at 123 BPM: a soulful female vocal calls “Dzoka, dzoka kwandiri” (come back to me) over a hypnotic four-bar motif, rolling congas and deep sub, with crowd chants built for sunrise sets. The fourth TAKüRA single, released 23 October 2026.",
+      "links": [
+        {
+          "text": "Spotify",
+          "url": "https://open.spotify.com/track/2DWYIjha6QFv8G8V2gzem5"
+        }
+      ],
+      "meaning": "Come back.",
+      "cover": "/img/cover-dzoka.jpg"
+    },
+    {
+      "eyebrow": "Third Single · Out Now",
+      "title": "Moto (Fire)",
+      "label_line": "Inner Moto · 2026",
+      "description": "Moto means fire in Shona, and it is the name behind the label itself, making this one the heart of the project. The third TAKüRA single: Afro House with Shona vocals, released 3 July 2026.",
+      "links": [
+        {
+          "text": "Spotify",
+          "url": "https://open.spotify.com/track/5U3b220Rdwfr2ejHF0lvTc"
+        }
+      ],
+      "meaning": "Fire, as in Inner Moto.",
+      "cover": "/img/cover-moto.jpg"
+    },
+    {
+      "eyebrow": "Second Single · Out Now",
+      "title": "Nditore",
+      "label_line": "Inner Moto · 2026",
+      "description": "Shona for “take me.” Deep, melodic Afro House about loneliness and longing in a city you don’t belong to. Mbira textures, sub bass, and vocal lines that switch between Shona and English.",
+      "links": [
+        {
+          "text": "Spotify",
+          "url": "https://open.spotify.com/track/6sU6jVGFNCBg4e73Xx2wMp"
+        }
+      ],
+      "meaning": "Take me.",
+      "cover": "/img/cover-nditore.jpg"
+    },
+    {
+      "eyebrow": "Debut Single · Out Now",
+      "title": "Kumba",
+      "label_line": "Inner Moto · 2026",
+      "description": "A deep Afro House groove built from the sonic memory of Zimbabwe. Mbira-inflected melodies, driving soulful percussion, and a dancefloor made for open skies.",
+      "links": [
+        {
+          "text": "Spotify",
+          "url": "https://open.spotify.com/track/05Lci5O7KWPUELWbEXJBaP"
+        }
+      ],
+      "meaning": "Home. The first single.",
+      "cover": "/img/cover-kumba.jpg"
     },
     {
       "eyebrow": "Remix · Out Now",
@@ -53,53 +131,21 @@
           "text": "SoundCloud",
           "url": "https://soundcloud.com/takuura/reel-men-in-cape-town-remix"
         }
-      ]
+      ],
+      "meaning": "With ZÜVA. Born on a fishing trip.",
+      "cover": "/img/cover-reel-men.jpg"
     },
     {
-      "eyebrow": "Fourth Single · Out Now",
-      "title": "Dzoka",
+      "eyebrow": "EP · Out Now",
+      "title": "Extended Mixes, Vol. 1",
+      "cover": "/img/cover-extended-mixes-1.jpg",
+      "meaning": "Four songs, longer, for DJs.",
       "label_line": "Inner Moto · 2026",
-      "description": "Dzoka means “come back” in Shona. Peak-time Afro House at 123 BPM: a soulful female vocal calls “Dzoka, dzoka kwandiri” (come back to me) over a hypnotic four-bar motif, rolling congas and deep sub, with crowd chants built for sunrise sets. The fourth TAKüRA single, released 23 October 2026.",
+      "description": "Four TAKüRA songs in longer versions for DJs. Released 18 December 2026.",
       "links": [
         {
           "text": "Spotify",
-          "url": "https://open.spotify.com/track/2DWYIjha6QFv8G8V2gzem5"
-        }
-      ]
-    },
-    {
-      "eyebrow": "Third Single · Out Now",
-      "title": "Moto (Fire)",
-      "label_line": "Inner Moto · 2026",
-      "description": "Moto means fire in Shona, and it is the name behind the label itself, making this one the heart of the project. The third TAKüRA single: Afro House with Shona vocals, released 3 July 2026.",
-      "links": [
-        {
-          "text": "Spotify",
-          "url": "https://open.spotify.com/track/5U3b220Rdwfr2ejHF0lvTc"
-        }
-      ]
-    },
-    {
-      "eyebrow": "Second Single · Out Now",
-      "title": "Nditore",
-      "label_line": "Inner Moto · 2026",
-      "description": "Shona for “take me.” Deep, melodic Afro House about loneliness and longing in a city you don’t belong to. Mbira textures, sub bass, and vocal lines that switch between Shona and English.",
-      "links": [
-        {
-          "text": "Spotify",
-          "url": "https://open.spotify.com/track/6sU6jVGFNCBg4e73Xx2wMp"
-        }
-      ]
-    },
-    {
-      "eyebrow": "Debut Single · Out Now",
-      "title": "Kumba",
-      "label_line": "Inner Moto · 2026",
-      "description": "A deep Afro House groove built from the sonic memory of Zimbabwe. Mbira-inflected melodies, driving soulful percussion, and a dancefloor made for open skies.",
-      "links": [
-        {
-          "text": "Spotify",
-          "url": "https://open.spotify.com/track/05Lci5O7KWPUELWbEXJBaP"
+          "url": "https://open.spotify.com/album/4HUXDVENXf1NhYuuu18UXd"
         }
       ]
     }
