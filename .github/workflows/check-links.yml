@@ -1,10 +1,10 @@
-# Liveness check for every external URL in content.json and _redirects.
+# Liveness check for every external URL in content.json, _redirects and the pages.
 # Runs on every push that touches them, and weekly so link rot is caught
 # even when the repo is quiet.
 name: Check external links
 on:
   push:
-    paths: ["content.json", "_redirects", "check-links.js"]
+    paths: ["content.json", "_redirects", "*.html", "check-links.js"]
   schedule:
     - cron: "0 6 * * 1" # Mondays 06:00 UTC
   workflow_dispatch:
