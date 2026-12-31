@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30",
-  "weekly_playlist_url": "https://soundcloud.com/takuura/sets/the-radar-takura",
+  "updated_at": "2026-12-31",
+  "weekly_playlist_url": "https://soundcloud.com/takuura",
   "weekly_playlist_label": "THE RADAR · Weekly Mix Series",
   "radar": [
     {
@@ -8,7 +8,9 @@
       "title": "Fresh on the Radar 017",
       "note": "Back to back with DJ Synth",
       "youtube": "aNPd3izyHrM",
-      "image": "/img/radar-017.jpg"
+      "soundcloud": "https://soundcloud.com/takuura/the-radar-017",
+      "image": "/img/radar-017.jpg",
+      "tile": "/img/tile-radar.jpg"
     },
     {
       "number": "016",
@@ -156,16 +158,15 @@
       "date_line2": "2026",
       "venue": "Mr Stork · Andaz Singapore",
       "event": "Andaz Gin Launch Party · Level 39",
-      "highlight": "Headlined",
+      "highlight": "DJ",
       "time": "Past Event",
       "past": true
     },
     {
-      "date_line1": "21 Mar",
+      "date_line1": "20 Mar",
       "date_line2": "2026",
       "venue": "67 Pall Mall Singapore",
       "event": "Members’ Club · Evening Set",
-      "note": "Recorded as After Pall Mall",
       "time": "Past Event",
       "past": true
     },

@@ -80,15 +80,15 @@
     <div>
       <h2>Past performances</h2>
       <ul class="facts">
-        <li><b>Mr Stork, Andaz Singapore</b>Headlined the Andaz Gin Launch Party on Level 39, 27 March 2026</li>
-        <li><b>67 Pall Mall Singapore</b>Private members&rsquo; wine club. Evening sets on 24 January and 21 March 2026</li>
+        <li><b>Mr Stork, Andaz Singapore</b>DJ for the Andaz Gin Launch Party on Level 39, 27 March 2026</li>
+        <li><b>67 Pall Mall Singapore</b>Private members&rsquo; wine club. Evening sets on 24 January and 20 March 2026</li>
       </ul>
       <p class="note">UK radio: his music has been played on Boombox Quest, Horizon Radio.</p>
     </div>
     <div>
       <h2>Hear him play</h2>
-      <a class="row" href="https://soundcloud.com/takuura/after-pall-mall" target="_blank" rel="noopener"><b class="live" aria-hidden="true">LIVE</b><span><strong>After Pall Mall</strong>A Saturday night at 67 Pall Mall Singapore</span></a>
-      <a class="row" href="https://soundcloud.com/takuura/meridiem" target="_blank" rel="noopener"><b aria-hidden="true">49</b><span><strong>Meridiem</strong>49 minutes of vocal Afro House for open air</span></a>
+      <a class="row" href="https://soundcloud.com/takuura/after-pall-mall" target="_blank" rel="noopener"><b class="live" aria-hidden="true">LIVE</b><span><strong>After Pall Mall</strong>Recorded live at 67 Pall Mall Singapore</span></a>
+      <a class="row" href="https://soundcloud.com/takuura/meridiem" target="_blank" rel="noopener"><b aria-hidden="true">57</b><span><strong>Meridiem</strong>57 minutes of vocal Afro House for open air</span></a>
       <a class="row" href="/radar" target="_blank" rel="noopener"><b class="live" aria-hidden="true">MIX</b><span><strong>The Radar</strong>This week&rsquo;s Afro House mix</span></a>
     </div>
   </div>
@@ -136,8 +136,8 @@
 (function(){
   var d=document;
   /* Studio film: loads and plays only when it is on screen, never with reduced motion or data saver. */
-  var c=navigator.connection||{},calm=matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData;
-  if(window.IntersectionObserver)d.querySelectorAll('.film').forEach(function(v){
+  var IO=window.IntersectionObserver,c=navigator.connection||{},calm=matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData;
+  if(IO)d.querySelectorAll('.film').forEach(function(v){
     var p=v.parentNode.querySelector('.pause'),stopped=calm;
     var show=function(on){p.hidden=false;p.setAttribute('aria-label',on?'Pause the film':'Play the film');
       p.querySelector('path').setAttribute('d',on?'M3 2h4v14H3zM11 2h4v14h-4z':'M4 1l12 8-12 8z')};
@@ -145,7 +145,7 @@
       if(g&&g.then)g.then(function(){show(true)},function(e){if(e.name!=='AbortError')show(false)})};
     p.onclick=function(){if(v.paused){stopped=false;play()}else{stopped=true;v.pause();show(false)}};
     if(calm)show(false);
-    new IntersectionObserver(function(e){if(!e[0].isIntersecting)v.pause();else if(!stopped)play()},{threshold:.25}).observe(v)});
+    new IO(function(e){if(!e[0].isIntersecting)v.pause();else if(!stopped)play()},{threshold:.25}).observe(v)});
 })();
 </script>
 </body>

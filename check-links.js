@@ -1,9 +1,13 @@
-/* External link liveness check for content.json and _redirects.
+/* External link liveness check for content.json, _redirects and every page.
    Run locally with: node check-links.js
    Also run by the GitHub Action (check-links.yml) on push and weekly.
-   Collects every https URL from content.json (recursively) and every
-   redirect target in _redirects, then requests each one and fails if
-   any returns HTTP >= 400 or does not respond. */
+   Collects every https URL from content.json (recursively), every redirect
+   target in _redirects and every link written inside the pages, then requests
+   each one. A page that is gone (404, 410) or does not respond fails the check.
+   Some sites refuse robots (401, 403, 405, 429, 999): those are listed as
+   NOT CHECKED, open them by hand. Spotify answers 200 even for a deleted
+   playlist, so Spotify links are asked through its public oEmbed address,
+   which answers 404 when the item is gone or private. */
 const fs = require('fs');
 
 function collectUrls(value, out) {
@@ -28,6 +32,19 @@ fs.readFileSync('_redirects', 'utf8').split('\n').forEach((line) => {
   });
 });
 
+fs.readdirSync('.').filter((f) => f.endsWith('.html')).forEach((f) => {
+  const html = fs.readFileSync(f, 'utf8');
+  for (const m of html.matchAll(/<a\b[^>]*\bhref="(https:\/\/[^"]+)"/g)) {
+    urls.add(m[1].replace(/&amp;/g, '&'));
+  }
+});
+
+const REFUSED = [401, 403, 405, 429, 999];
+function target(url) {
+  return /^https:\/\/open\.spotify\.com\/(track|album|playlist|artist)\//.test(url)
+    ? 'https://open.spotify.com/oembed?url=' + encodeURIComponent(url) : url;
+}
+
 /* SoundCloud and ditto.fm sometimes reject HEAD, so fall back to GET.
    A browser-ish User-Agent avoids trivial bot blocks. */
 const HEADERS = {
@@ -40,14 +57,14 @@ async function check(url) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20000);
     try {
-      const res = await fetch(url, {
+      const res = await fetch(target(url), {
         method,
         headers: HEADERS,
         redirect: 'follow',
         signal: controller.signal,
       });
       if (res.ok) return { url, ok: true, status: res.status };
-      if (method === 'GET') return { url, ok: false, status: res.status };
+      if (method === 'GET') return { url, ok: false, refused: REFUSED.includes(res.status), status: res.status };
       /* HEAD not ok: retry with GET */
     } catch (e) {
       if (method === 'GET') return { url, ok: false, error: e.message };
@@ -66,6 +83,8 @@ async function check(url) {
   for (const r of results) {
     if (r.ok) {
       console.log('  OK   ' + r.url);
+    } else if (r.refused) {
+      console.log('  NOT CHECKED ' + r.url + ' (' + r.status + ')');
     } else {
       failed++;
       console.error('  DEAD ' + r.url + ' (' + (r.status || r.error) + ')');
@@ -75,5 +94,6 @@ async function check(url) {
     console.error('FAIL: ' + failed + ' dead link(s)');
     process.exit(1);
   }
-  console.log('OK: all ' + list.length + ' link(s) are live');
+  const skipped = results.filter((r) => r.refused).length;
+  console.log((skipped ? 'PARTIAL: ' : 'OK: ') + (list.length - skipped) + ' live, ' + skipped + ' not checked, 0 dead');
 })();

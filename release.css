@@ -47,3 +47,7 @@ body {
 .latest-title { display: block; font-size: 16px; font-weight: 600; }
 .more { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 15px; font-weight: 300; color: var(--muted); text-decoration: underline; margin: 2px 0 0; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
+/* short screens (open foldables, phones held sideways): a smaller cover, so the calendar button stays on the first screen */
+@media (max-height: 700px) { .cover { max-width: 132px; } body { padding-top: 10px; } .actions { margin-top: 12px; } }
+@media (max-height: 480px) { .cover { max-width: 72px; margin-bottom: 8px; } .title { font-size: 24px; } .btn { padding: 10px 18px; margin-bottom: 10px; } .btn-main { padding: 11px 18px; } .actions { margin-top: 8px; } }
+@media (max-height: 400px) { body { padding-top: 4px; } .tagline { display: none; } }
