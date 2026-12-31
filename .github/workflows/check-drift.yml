@@ -3,9 +3,9 @@
 name: Check content drift
 on:
   push:
-    paths: ["content.json", "index.html", "check-drift.js"]
+    paths: ["content.json", "*.html", "_redirects", "check-drift.js", "img/**"]
   pull_request:
-    paths: ["content.json", "index.html", "check-drift.js"]
+    paths: ["content.json", "*.html", "_redirects", "check-drift.js", "img/**"]
 jobs:
   check-drift:
     runs-on: ubuntu-latest

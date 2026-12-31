@@ -55,6 +55,8 @@ c.radar.forEach((m, i) => {
   if (!/^[\w-]{11}$/.test(m.youtube || '')) fail('radar[' + i + '] youtube must be the 11 character video ID');
 });
 if (!/^\/img\/[A-Za-z0-9._-]+$/.test(c.radar[0].image || '')) fail('radar[0] needs an image like /img/radar-018.jpg');
+if (!/^\/img\/[A-Za-z0-9._-]+$/.test(c.radar[0].tile || '')) fail('radar[0] needs a tile like /img/tile-radar.jpg');
+if (!/^https:\/\/soundcloud\.com\/takuura\/[a-z0-9-]+$/.test(c.radar[0].soundcloud || '')) fail('radar[0] needs its full SoundCloud address');
 if (!Array.isArray(c.dates)) fail('dates must be an array');
 if (c.dates.length === 0) fail('dates must have at least one entry');
 

@@ -7,7 +7,8 @@
       newest song that is already out (content.json releases[0], with its
       small cover when that entry has a "cover" path).
    2. From release_date while spotify_url is still empty: no "Out now" claim;
-      the button opens the artist profile.
+      the button opens the artist profile and a line says the song link is on
+      its way.
    3. From release_date with spotify_url set: "Out now" and Listen on Spotify.
    Put the track link in spotify_url only after the track plays on Spotify.
 
@@ -35,7 +36,7 @@
       : (ios ? 'spotify:' + kind + ':' + id : w);
   }
   function parse(u) {
-    var m = /^https:\/\/open\.spotify\.com\/(track|album)\/([A-Za-z0-9]+)/.exec(u || '');
+    var m = /^https:\/\/open\.spotify\.com\/(track|album)\/([A-Za-z0-9]{22})(?:\?.*)?$/.exec(u || '');
     return m ? { kind: m[1], id: m[2] } : null;
   }
   function isHttps(u) { return /^https:\/\//.test(u || ''); }
@@ -70,10 +71,10 @@
   var frag = document.createDocumentFragment();
   function add(node, parent) { (parent || frag).appendChild(node); return node; }
 
-  var brand = add(el('a', 'brand', '', { href: '/listen', 'data-ev': 'brand', 'aria-label': ARTIST_NAME + ', official links' }));
+  var brand = add(el('a', 'brand', '', { href: '/', 'data-ev': 'brand', 'aria-label': ARTIST_NAME + ', home' }));
   var mark = document.createElement('img'); mark.src = '/img/takura-name.svg'; mark.alt = 'TAKüRA'; mark.width = 116; mark.height = 28; brand.appendChild(mark);
   if (isLocal(d.cover)) add(el('img', 'cover', '', { src: d.cover, width: '1000', height: '1000', alt: d.cover_alt || (d.title + ' cover') }));
-  add(el('p', 'eyebrow', kind + ' · ' + (live ? 'Out now' : (reached ? 'Out ' + dayMonth : 'Out ' + longDate))));
+  add(el('p', 'eyebrow', kind + ' · ' + (live ? 'Out now' : (reached ? dayMonth + ' ' + rel.getFullYear() : 'Out ' + longDate))));
   add(el('h1', 'title', d.title));
   if (d.tagline) add(el('p', 'tagline', d.tagline));
   var meta = [];
@@ -101,8 +102,8 @@
     add(el('a', 'btn', 'Follow ' + ARTIST_NAME + ' on Spotify', { href: open('artist', ARTIST), 'data-ev': 'follow' }), box);
   } else {
     add(el('a', 'btn btn-main', reached ? 'Open ' + ARTIST_NAME + ' on Spotify' : 'Follow on Spotify', { href: open('artist', ARTIST), 'data-ev': 'follow' }), box);
-    fallback(web('artist', ARTIST));
-    add(el('p', 'hint', HINT), box);
+    if (reached) fallback(web('artist', ARTIST));
+    if (reached) add(el('p', 'hint', 'The song link appears here as soon as it plays on Spotify.'), box);
     if (!reached) {
       var det = add(el('details', 'remind'), box);
       det.appendChild(el('summary', 'btn', 'Add to calendar: ' + dayMonth, { 'data-ev': 'remind' }));
@@ -112,6 +113,8 @@
       var links = det.appendChild(el('p', 'remind-links'));
       links.appendChild(el('a', '', 'Google Calendar', { href: gcal, 'data-ev': 'cal-google' }));
       if (isLocal(d.ics)) links.appendChild(el('a', '', 'Apple or Outlook', { href: d.ics, 'data-ev': 'cal-ics' }));
+      fallback(web('artist', ARTIST));
+      add(el('p', 'hint', HINT), box);
       /* While people wait: the newest release that is already out
          (content.json releases[0]). Any failure leaves the card out. */
       var slot = add(el('div'), box);

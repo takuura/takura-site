@@ -19,6 +19,9 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
   `releases[0]` is the newest single and drives the main button; every release
   needs a cover (480 px, img/cover-name.jpg), a Spotify link and a short
   `meaning`. `updated_at` must be YYYY-MM-DD.
+- `radar[0]` also needs a `tile` (160 px square, img/tile-*.jpg): it is the small picture on the
+  "Latest mix" button. `node check-drift.js` fails when the homepage, /listen and /radar do not all
+  point at the newest song and newest mix.
 - Films and mixes open in a player that loads nothing from YouTube until
   tapped (youtube-nocookie). `img/playing.mp4` is studio film by Boban James,
   12 March 2026, no sound; it loads only when it is on screen.
@@ -33,7 +36,8 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
 ## Deploy
 - Netlify project "takura", production = main branch, deploys to
   https://takura.live. Merging to main deploys automatically.
-  `_headers` keeps content.json on a 60s cache; `_redirects` holds
+  `_headers` makes every file re-check for a newer copy and carries `no-transform`, which stops
+  Cloudflare adding its analytics script (this site runs no tracking; keep it). `_redirects` holds
   short URLs used on printed/social media, do not delete old
   redirect slugs.
 
@@ -55,8 +59,11 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
   words, his own uploads (SoundCloud, Spotify for Artists) or a provider
   record. Earlier AI-written copy in this repo is never evidence.
 - Never copy a venue's newsletter billing onto Tak's gig. Tak never
-  performed for "Fi Woodfire"; never list it. His 24 Jan 2026 set is
-  "Members' Club Evening Set" at 67 Pall Mall Singapore.
+  performed for "Fi Woodfire"; never list it. His 67 Pall Mall Singapore
+  sets are Saturday 24 January and Friday 20 March 2026 (his own calendar). The night After Pall Mall was recorded
+  is not on record, so never tie it to a date.
+- Andaz Gin Launch Party, 27 March 2026: the official flyer names him as the
+  only act, "WITH DJ TAKURA". It never says headliner or featured.
 - No superlatives or private-event claims without a source.
 - /listen (listen.html) is the links page for the Instagram bio: avatar
   and wordmark, then the gold button that plays the newest released
@@ -103,3 +110,17 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
   Weekly: replace img/tile-radar.jpg with the newest Radar cover in the same change that repoints /radar,
   and put the new mix at the top of `radar` in content.json with its img/radar-NNN.jpg picture.
   Release day: replace img/tile-zambezi.jpg and img/tile-no-gravity.jpg along with the button text and links.
+
+## First screen: never cover his face
+The first screen is laid out by screen SHAPE (aspect ratio), not by width, because an open foldable is almost square.
+- Tall phones, under 0.56: `hero-phone.jpg`.
+- Short phones, open foldables and tablets, 0.56 to 1.36: `hero-square.jpg`, face on top, words below.
+- Wider than 1.36: `hero-wide.jpg`, words left, face right.
+Before any change to the first screen, check that no word or button touches his face at 375x553, 390x844, 643x473 and 643x589 (OPPO Find N6 open), 768x712, 768x1024, 844x390, 1024x768, 1280x600 and 1440x900.
+Check again with the phone text size at 130%: the photo stays one screen tall and the section grows, so bigger text moves down, never up.
+The booking film stays full width until its column is wide enough (1024 px on bookings, 1366 px on the homepage): he moves from 33% to 84% of the frame, so a narrow column cuts his face.
+
+## Checks before a merge (added 31 Dec 2026)
+- Menu jumps: every heading must land below the fixed top bar (76 px).
+- Bookings: the "Check a date" button must be on the first screen, also at 643x589 and 844x390.
+- Never publish a length, date or billing copied from an older page: read the player, the calendar or the flyer.

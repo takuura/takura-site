@@ -59,6 +59,8 @@
         mix.href = 'https://www.youtube.com/watch?v=' + c.radar[0].youtube;
         mix.setAttribute('data-yt', c.radar[0].youtube);
         mix.setAttribute('data-title', c.radar[0].title);
+        var tile = mix.querySelector('img');
+        if (tile && isImg(c.radar[0].tile)) { tile.src = c.radar[0].tile; }
       }
       var rows = document.querySelectorAll('#radar .rows .row[data-yt]');
       Array.prototype.forEach.call(rows, function (row, i) {
