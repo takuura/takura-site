@@ -37,7 +37,7 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
 - Netlify project "takura", production = main branch, deploys to
   https://takura.live. Merging to main deploys automatically.
   `_headers` makes every file re-check for a newer copy and carries `no-transform`, which stops
-  Cloudflare adding its analytics script (this site runs no tracking; keep it). `_redirects` holds
+  Cloudflare adding its analytics script (keep it; the only counting is our own tap counter). `_redirects` holds
   short URLs used on printed/social media, do not delete old
   redirect slugs.
 
@@ -77,7 +77,7 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
   next-release card. Every browser sees it. In in-app browsers
   (Instagram, Facebook, TikTok) the Spotify button opens the Spotify app
   (Android intent, iOS spotify: link); do not change that logic without
-  a phone test. It is noindex, sets no cookies and runs no analytics.
+  a phone test. It is noindex and sets no cookies.
   The links carry data-ev names for future click counting, which needs
   an account owned by Tak first. The artist ID is 1iq9yDMpLxNUPaKEHcXd7o
   (release pages still use it).
@@ -100,7 +100,7 @@ TAKüRA's public DJ site (takura.live). Static single-file site, no build step.
   a release: copy the newest page, change the facts, meta tags and
   fallback, add the cover to /img (1000 px JPEG), the .ics file and one
   200 line in _redirects. Same in-app Spotify logic as /listen: do not
-  change it without a phone test. noindex, no cookies, no analytics.
+  change it without a phone test. noindex, no cookies.
   No AI line on these pages: AI is declared where a platform, form or its
   terms ask or require it, not volunteered elsewhere (Tak, 13 Dec 2026).
 - 404.html is the branded not-found page (Netlify serves it for unknown paths; no catch-all redirect).
@@ -124,3 +124,14 @@ The booking film stays full width until its column is wide enough (1024 px on bo
 - Menu jumps: every heading must land below the fixed top bar (76 px).
 - Bookings: the "Check a date" button must be on the first screen, also at 643x589 and 844x390.
 - Never publish a length, date or billing copied from an older page: read the player, the calendar or the flyer.
+
+## Tap counter (added 2 Jan 2027, on Tak's "Go Netlify counter")
+- `count.js` sends page, button and app (Instagram, TikTok, Facebook, web) to
+  `/t`, a Netlify Function (`netlify/functions/taps.mjs`) that stores one empty
+  entry per tap in Netlify Blobs. No cookies, no IP address, nothing personal.
+- A new button needs a `data-ev` name on the link and the same name in BUTTONS
+  in taps.mjs. It never changes where a link goes.
+- Reading needs a key. Only its SHA-256 is in the code; never commit the key.
+- Previews write to a separate store, so tests never reach the real numbers.
+- Netlify Free has 300 credits a month and a live deploy costs 15. At zero the
+  site pauses, so keep live deploys under 15 a month.

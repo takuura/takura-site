@@ -82,7 +82,7 @@ a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
   <h1 class="logo"><a href="/" aria-label="TAKüRA, home"><img src="/img/takura-name.svg" alt="TAKüRA" width="220" height="53"></a></h1>
   <p class="tag">Zimbabwean Afro House DJ and producer</p>
   <a class="row row-spotify" id="spotify" data-ev="spotify" href="https://open.spotify.com/track/1BYOmhgw2mbn9C8xPrTnA7"><img class="tile" src="/img/tile-zambezi.jpg" width="48" height="48" alt=""><span>Play Zambezi on Spotify</span></a>
-  <p class="fallback">No Spotify app? <a id="web-fallback" href="https://open.spotify.com/track/1BYOmhgw2mbn9C8xPrTnA7">Continue in browser</a></p>
+  <p class="fallback">No Spotify app? <a id="web-fallback" data-ev="spotify-web" href="https://open.spotify.com/track/1BYOmhgw2mbn9C8xPrTnA7">Continue in browser</a></p>
   <!-- Latest Radar mix. /radar is one line in _redirects, repointed each week to the newest mix;
        replace img/tile-radar.jpg (160 px) with its cover in the same change. -->
   <a class="row" data-ev="radar" href="/radar"><img class="tile" src="/img/tile-radar.jpg" width="48" height="48" alt=""><span>Latest Radar mix on SoundCloud</span></a>
@@ -109,5 +109,6 @@ a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
   }
 })();
 </script>
+<script src="/count.js" defer></script>
 </body>
 </html>

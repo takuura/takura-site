@@ -16,7 +16,7 @@
    where Spotify's web player asks people to log in. Inside an in-app browser
    the Spotify buttons open the Spotify app (Android intent, iOS spotify:
    link), exactly as /listen does. Do not change that logic without a phone
-   test. No cookies, no analytics; data-ev names are for future counting. */
+   test. No cookies. count.js counts taps on data-ev names. */
 (function () {
   var ARTIST = '1iq9yDMpLxNUPaKEHcXd7o';
   var ARTIST_NAME = 'TAKüRA';
