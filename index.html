@@ -406,9 +406,9 @@
     <h1><svg class="name" role="img" aria-label="TAKüRA"><use href="#name"/></svg></h1>
     <p>Zimbabwean Afro House DJ and producer in Singapore. Shona originals. Weekly mixes.</p>
     <div class="acts">
-      <a class="btn gold" id="playNow" href="https://open.spotify.com/track/1BYOmhgw2mbn9C8xPrTnA7" target="_blank" rel="noopener"><img src="/img/cover-zambezi.jpg" alt="" width="40" height="40">Play Zambezi on Spotify</a>
-      <a class="btn mix" id="playMix" href="https://www.youtube.com/watch?v=aNPd3izyHrM" data-yt="aNPd3izyHrM" data-title="Fresh on the Radar 017"><img src="/img/tile-radar.jpg" alt="" width="40" height="40">Latest mix</a>
-      <a class="btn line" href="/bookings">Book for 2027</a>
+      <a class="btn gold" id="playNow" data-ev="spotify" href="https://open.spotify.com/track/1BYOmhgw2mbn9C8xPrTnA7" target="_blank" rel="noopener"><img src="/img/cover-zambezi.jpg" alt="" width="40" height="40">Play Zambezi on Spotify</a>
+      <a class="btn mix" id="playMix" data-ev="latest" href="https://www.youtube.com/watch?v=aNPd3izyHrM" data-yt="aNPd3izyHrM" data-title="Fresh on the Radar 017"><img src="/img/tile-radar.jpg" alt="" width="40" height="40">Latest mix</a>
+      <a class="btn line" data-ev="bookings" href="/bookings">Book for 2027</a>
     </div>
     <p class="seen">Played at 67 Pall Mall Singapore and Andaz Singapore</p>
   </div>
@@ -429,7 +429,7 @@
         <a class="row" href="https://soundcloud.com/takuura/after-pall-mall" target="_blank" rel="noopener"><b aria-hidden="true" class="live">LIVE</b><span><strong>After Pall Mall</strong>Recorded live at 67 Pall Mall Singapore</span></a>
       </div>
     </div>
-    <a class="btn more" id="allMixes" href="https://soundcloud.com/takuura" target="_blank" rel="noopener">More mixes on SoundCloud</a>
+    <a class="btn more" id="allMixes" data-ev="soundcloud" href="https://soundcloud.com/takuura" target="_blank" rel="noopener">More mixes on SoundCloud</a>
   </div>
 </section>
 
@@ -439,7 +439,7 @@
     <div>
       <h2>No Gravity</h2>
       <p class="lead">The next single is out on Friday 8 January 2027.</p>
-      <a class="btn" href="/no-gravity" data-due="2027-01-08" data-then="Open No Gravity">Set a reminder</a>
+      <a class="btn" data-ev="next-release" href="/no-gravity" data-due="2027-01-08" data-then="Open No Gravity">Set a reminder</a>
     </div>
   </div>
 </section>
@@ -458,7 +458,7 @@
       <li><a href="https://open.spotify.com/album/4HUXDVENXf1NhYuuu18UXd" target="_blank" rel="noopener"><img src="/img/cover-extended-mixes-1.jpg" alt="" width="480" height="480" loading="lazy"><p class="release-title">Extended Mixes, Vol. 1</p><p class="m">Four songs, longer, for DJs.</p></a></li>
     </ul>
     <div class="under">
-      <a class="btn line" href="https://open.spotify.com/artist/1iq9yDMpLxNUPaKEHcXd7o" target="_blank" rel="noopener">Follow TAKüRA on Spotify</a>
+      <a class="btn line" data-ev="follow" href="https://open.spotify.com/artist/1iq9yDMpLxNUPaKEHcXd7o" target="_blank" rel="noopener">Follow TAKüRA on Spotify</a>
       <div class="nudge" id="nudge" hidden><button type="button" aria-label="Earlier songs" aria-controls="shelf"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M14 3l-8 8 8 8"/></svg></button><button type="button" aria-label="More songs" aria-controls="shelf"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M8 3l8 8-8 8"/></svg></button></div>
     </div>
   </div>
@@ -481,7 +481,7 @@
     <div>
       <h2>Zim Afro House</h2>
       <p class="lead">A playlist picked by TAKüRA. Every track features a Zimbabwean artist.</p>
-      <a class="btn gold" href="/zim">Play the playlist</a>
+      <a class="btn gold" data-ev="zim" href="/zim">Play the playlist</a>
     </div>
   </div>
 </section>
@@ -511,7 +511,7 @@
       <li><b>67 Pall Mall Singapore</b><br>Members&rsquo; club evening sets, 24 January and 20 March 2026</li>
     </ul>
     <div class="acts">
-      <a class="btn gold" href="/bookings">Ask about a date</a>
+      <a class="btn gold" data-ev="bookings" href="/bookings">Ask about a date</a>
       <a class="btn line" href="/epk">Press kit</a>
       <a class="btn line" href="https://soundcloud.com/takuura/after-pall-mall" target="_blank" rel="noopener">Live set</a>
     </div>
@@ -579,5 +579,6 @@
 })();
 </script>
 <script src="/content-loader.js" defer></script>
+<script src="/count.js" defer></script>
 </body>
 </html>
