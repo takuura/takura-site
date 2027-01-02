@@ -131,7 +131,11 @@ The booking film stays full width until its column is wide enough (1024 px on bo
   entry per tap in Netlify Blobs. No cookies, no IP address, nothing personal.
 - A new button needs a `data-ev` name on the link and the same name in BUTTONS
   in taps.mjs. It never changes where a link goes.
-- Reading needs a key. Only its SHA-256 is in the code; never commit the key.
+- Each tap carries a random number, so a repeat of the same tap is stored once,
+  and each button counts once per page load.
+- Reading needs a key in the Authorization header, never in the address. Only
+  its SHA-256 is in the code; never commit the key. The totals can also be read
+  in the Netlify dashboard under Blobs.
 - Previews write to a separate store, so tests never reach the real numbers.
 - Netlify Free has 300 credits a month and a live deploy costs 15. At zero the
   site pauses, so keep live deploys under 15 a month.
